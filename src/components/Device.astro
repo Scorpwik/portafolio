@@ -1,0 +1,35 @@
+---
+import { withBase } from '../lib/paths';
+interface Props {
+  media: string;
+  alt: string;
+  url?: string;
+  kind?: 'browser' | 'phone';
+  ratio?: string;
+  loading?: 'lazy' | 'eager';
+}
+const { media, alt, url, kind = 'browser', ratio = '960 / 600', loading = 'lazy' } = Astro.props;
+const host = url ? url.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
+---
+
+<div class:list={['device', `device-${kind}`]}>
+  {kind === 'browser' && (
+    <div class="device-bar" aria-hidden="true">
+      <i></i><i></i><i></i>
+      <span>{host}</span>
+    </div>
+  )}
+  <div class="device-screen" style={`aspect-ratio:${ratio}`}>
+    <img src={withBase(`media/${media}-poster.webp`)} alt={alt} width="960" height="600" loading={loading} decoding="async" />
+    <video
+      muted
+      loop
+      playsinline
+      preload="none"
+      tabindex="-1"
+      aria-hidden="true"
+      poster={withBase(`media/${media}-poster.webp`)}
+      data-src={withBase(`media/${media}.mp4`)}
+    ></video>
+  </div>
+</div>

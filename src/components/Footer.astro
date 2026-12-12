@@ -1,9 +1,13 @@
 ---
-import Copy from './Copy.astro';
+import { contact } from '../data/site';
+import T from './T.astro';
 ---
 
-<footer class="border-t border-line px-5 py-8 md:px-8">
-  <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-    <Copy k="footer" />
+<footer class="site-footer">
+  <p>© 2026 Joshua Lozada · Quito, Ecuador</p>
+  <p class="foot-links">
+    <a href={contact.github} rel="noopener">GitHub</a>
+    <a href={contact.linkedin} rel="noopener">LinkedIn</a>
+    <a href={`mailto:${contact.email}`}><T t={{ es: 'Correo', en: 'Email' }} /></a>
   </p>
 </footer>

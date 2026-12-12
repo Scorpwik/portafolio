@@ -1,0 +1,114 @@
+---
+import { Picture } from 'astro:assets';
+import { projects, sectionEntries, catLabels, type Cat } from '../data/projects';
+import { classClips } from '../data/media';
+import { withBase } from '../lib/paths';
+import T from './T.astro';
+import Device from './Device.astro';
+
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/*/*.jpg', { eager: true });
+const photo = (dir: string, name: string) => photos[`../assets/${dir}/${name}.jpg`].default;
+const ytThumbs = import.meta.glob<{ default: ImageMetadata }>('../assets/video/*.jpg', { eager: true });
+
+const cover: Record<string, ImageMetadata> = {
+  bypass: photo('foto', 'foto6'),
+  imponencia: photo('aves', 'ave5'),
+  galapagos: ytThumbs[`../assets/video/${classClips[0].id}.jpg`].default,
+};
+
+const localImg: Record<string, string> = {
+  videoclip: 'media/videoclip3d-poster.webp',
+  compost: 'media/compost-poster.webp',
+  nave: 'media/nave-poster.webp',
+  cartas: 'media/cartas-poster.webp',
+  unity: 'media/unity-poster.webp',
+};
+
+const cats: ('todo' | Cat)[] = ['todo', 'web', 'foto', 'video', 'juegos'];
+const featured = projects.filter((p) => p.featured);
+const rest = projects.filter((p) => !p.featured);
+const count = (c: 'todo' | Cat) =>
+  c === 'todo' ? projects.length + sectionEntries.length : projects.filter((p) => p.cat === c).length + sectionEntries.filter((e) => e.cat === c).length;
+const pad = (n: number) => String(n).padStart(2, '0');
+let n = 0;
+---
+
+<section class="section" id="trabajo">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow"><T t={{ es: 'Índice', en: 'Index' }} /> · <span id="work-count">{count('todo')}</span></p>
+      <h2 class="h2"><T t={{ es: 'Trabajo', en: 'Work' }} /></h2>
+    </header>
+
+    <div class="filters" role="group" aria-label="Filtrar trabajo" hidden>
+      {cats.map((c) => (
+        <button type="button" class="chip" data-filter={c} data-chip={c} aria-pressed={c === 'todo' ? 'true' : 'false'}>
+          <T t={catLabels[c]} /> <sup>{count(c)}</sup>
+        </button>
+      ))}
+    </div>
+
+    <div class="work" id="work-list">
+      <svg class="links" aria-hidden="true"><g id="links-layer"></g></svg>
+
+      {featured.map((p) => (
+        <article class="card card-feature" data-cat={p.cat}>
+          <span class="node" data-card-node aria-hidden="true"></span>
+          <a class="card-media" href={withBase(`proyectos/${p.slug}/`)} tabindex="-1" aria-hidden="true">
+            <Device media={p.media} alt={`${p.title}`} url={p.live} kind={p.device} />
+          </a>
+          <div class="card-body">
+            <p class="card-meta"><span class="num">{pad(++n)}</span> · {p.year} · <T t={catLabels[p.cat]} /></p>
+            <h3 class="card-title"><a href={withBase(`proyectos/${p.slug}/`)}>{p.title}</a></h3>
+            <p class="card-role"><T t={p.role} /></p>
+            <p class="card-sum"><T t={p.summary} /></p>
+            {p.team && (
+              <p class="card-team"><T t={{ es: 'Con', en: 'With' }} /> {p.team.name}</p>
+            )}
+            <ul class="tags">{p.tools.map((t) => <li>{t}</li>)}</ul>
+            <p class="card-links">
+              <a href={withBase(`proyectos/${p.slug}/`)}><T t={{ es: 'Ver proyecto', en: 'View project' }} /> →</a>
+              {p.live && <a href={p.live} rel="noopener"><T t={{ es: 'Abrir sitio', en: 'Open site' }} /> ↗</a>}
+            </p>
+          </div>
+        </article>
+      ))}
+
+      <div class="grid">
+        {rest.map((p) => (
+          <article class="card" data-cat={p.cat}>
+            <span class="node" data-card-node aria-hidden="true"></span>
+            <a class="card-media" href={withBase(`proyectos/${p.slug}/`)} tabindex="-1" aria-hidden="true">
+              <Device media={p.media} alt={p.title} url={p.live} kind={p.device} />
+            </a>
+            <div class="card-body">
+              <p class="card-meta"><span class="num">{pad(++n)}</span> · {p.year} · <T t={catLabels[p.cat]} /></p>
+              <h3 class="card-title"><a href={withBase(`proyectos/${p.slug}/`)}>{p.title}</a></h3>
+              <p class="card-role"><T t={p.role} /></p>
+            </div>
+          </article>
+        ))}
+
+        {sectionEntries.map((e) => (
+          <article class="card card-entry" data-cat={e.cat}>
+            <span class="node" data-card-node aria-hidden="true"></span>
+            <a class="card-media" href={e.href} tabindex="-1" aria-hidden="true">
+              <div class="entry-media">
+                {e.id === 'bypass' || e.id === 'imponencia' || e.id === 'galapagos' ? (
+                  <Picture src={cover[e.id]} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640]} sizes="(min-width: 1024px) 30vw, 90vw" loading="lazy" />
+                ) : (
+                  <img src={withBase(localImg[e.id])} alt="" width="960" height="600" loading="lazy" decoding="async" />
+                )}
+              </div>
+            </a>
+            <div class="card-body">
+              <p class="card-meta"><span class="num">{pad(++n)}</span> · <T t={catLabels[e.cat]} /></p>
+              <h3 class="card-title"><a href={e.href}><T t={e.title} /></a></h3>
+              <p class="card-role"><T t={e.role} /></p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

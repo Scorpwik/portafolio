@@ -1,0 +1,23 @@
+---
+import { about } from '../data/site';
+import T from './T.astro';
+---
+
+<section class="section" id="sobre-mi">
+  <div class="wrap about">
+    <div>
+      <header class="section-head">
+        <p class="eyebrow"><T t={{ es: 'Quién soy', en: 'Who I am' }} /></p>
+        <h2 class="h2"><T t={{ es: 'Sobre mí', en: 'About' }} /></h2>
+      </header>
+      <div class="prose">
+        {about.paragraphs.map((p) => <T t={p} as="p" />)}
+      </div>
+    </div>
+    <dl class="facts">
+      {about.facts.map((f) => (
+        <div><dt><T t={f.k} /></dt><dd><T t={f.v} /></dd></div>
+      ))}
+    </dl>
+  </div>
+</section>

@@ -1,278 +1,277 @@
+import type { L } from './site';
+
+export type Cat = 'web' | 'foto' | 'video' | 'juegos';
+
 export type Project = {
   slug: string;
+  cat: Cat;
   featured?: boolean;
-  extra?: boolean;
-  lab?: boolean;
   year: string;
-  index: string;
-  href?: string;
+  title: string;
+  role: L;
+  summary: L;
+  problem: L;
+  did: L[];
+  result: L;
+  tools: string[];
+  live?: string;
   repo?: string;
-  image: string;
-  imageAlt: string;
-  hoverImage?: string;
-  accent: string;
-  with?: { es: string; en: string };
-  title: { es: string; en: string };
-  role: { es: string; en: string };
-  summary: { es: string; en: string };
-  tags: string[];
+  team?: { name: string; note: L };
+  media: string;
+  device: 'browser' | 'phone';
+  note?: L;
 };
 
-export const heroes: Project[] = [
+export const projects: Project[] = [
   {
     slug: 'lucare',
+    cat: 'web',
     featured: true,
     year: '2026',
-    index: '01',
-    href: 'https://lucare.vercel.app',
-    repo: 'https://github.com/Scorpwik/lucare',
-    image: 'captures/lucare.jpg',
-    imageAlt: 'LuCare, pantalla de acceso',
-    accent: '#c51e2a',
-    title: { es: 'LuCare', en: 'LuCare' },
-    role: {
-      es: 'PWA personal de salud y organización',
-      en: 'Personal health and organization PWA',
-    },
+    title: 'LuCare',
+    role: { es: 'PWA de salud y organización personal', en: 'Personal health and organization PWA' },
     summary: {
-      es: 'Super app para el día a día: panel Hoy, gimnasio, medicamentos, sueño, hábitos y ánimo. Next.js, TypeScript, Tailwind, Supabase y PWA. Interfaz en español (Ecuador).',
-      en: 'A daily super-app: Today dashboard, gym, meds, sleep, habits and mood. Next.js, TypeScript, Tailwind, Supabase and PWA. Spanish UI (Ecuador).',
+      es: 'Panel Hoy, gimnasio, medicamentos, sueño, hábitos y ánimo en una sola app para el celular.',
+      en: 'Today dashboard, gym, meds, sleep, habits and mood in one phone app.',
     },
-    tags: ['Next.js', 'TypeScript', 'Tailwind', 'Supabase', 'PWA'],
+    problem: {
+      es: 'Entrenamiento, medicinas, sueño y hábitos suelen vivir en apps y notas separadas. Quería una sola, en español, que se instale en el celular.',
+      en: 'Training, meds, sleep and habits usually live in separate apps and notes. I wanted a single one, in Spanish, that installs on the phone.',
+    },
+    did: [
+      { es: 'Diseñé el panel Hoy: lo que toca ahora, en una pantalla.', en: 'Designed the Today panel: what is due now, on one screen.' },
+      { es: 'Armé los módulos de gimnasio, medicamentos, sueño, hábitos y ánimo.', en: 'Built the gym, meds, sleep, habits and mood modules.' },
+      { es: 'Conecté cuentas y datos con Supabase y la volví instalable como PWA.', en: 'Wired accounts and data with Supabase and made it installable as a PWA.' },
+    ],
+    result: {
+      es: 'App en línea, con acceso por cuenta. La interfaz está en español de Ecuador.',
+      en: 'Live app, sign-in required. The interface is in Ecuadorian Spanish.',
+    },
+    tools: ['Next.js', 'TypeScript', 'Tailwind', 'Supabase', 'PWA'],
+    live: 'https://lucare.vercel.app',
+    repo: 'https://github.com/Scorpwik/lucare',
+    media: 'lucare',
+    device: 'browser',
+    note: { es: 'El video muestra la pantalla de acceso: el resto de la app requiere cuenta.', en: 'The loop shows the sign-in screen: the rest of the app needs an account.' },
   },
   {
     slug: 'planeta',
+    cat: 'web',
     featured: true,
     year: '2026',
-    index: '02',
-    href: 'https://internship-finder-woad.vercel.app',
-    repo: 'https://github.com/Scorpwik/internship-finder',
-    image: 'captures/planeta-hero.jpg',
-    hoverImage: 'captures/planeta-linea.jpg',
-    imageAlt: 'Planeta, globo 3D de pasantías',
-    accent: '#6ea8ff',
-    title: { es: 'Planeta', en: 'Planeta' },
-    role: {
-      es: 'Buscador de pasantías con globo 3D',
-      en: 'Internship finder with a 3D globe',
-    },
+    title: 'Planeta',
+    role: { es: 'Buscador de pasantías con globo 3D', en: 'Internship finder with a 3D globe' },
     summary: {
-      es: 'Cruza dos perfiles con empresas e instituciones y muestra la distancia. Globo 3D, mapa de ciudad, ofertas públicas, vivienda y papeles. Next.js, TypeScript, Tailwind, react-globe.gl y MapLibre.',
-      en: 'Matches two profiles with companies and institutions and plots distance. 3D globe, city map, public listings, housing and paperwork. Next.js, TypeScript, Tailwind, react-globe.gl and MapLibre.',
+      es: 'Cruza dos perfiles con empresas e instituciones y dibuja la distancia sobre un globo.',
+      en: 'Matches two profiles with companies and institutions and draws the distance on a globe.',
     },
-    tags: ['Next.js', 'TypeScript', 'react-globe.gl', 'MapLibre', 'Supabase'],
+    problem: {
+      es: 'Buscar pasantías para dos personas en ciudades de Colombia y Chile obliga a comparar empresas, distancias, vivienda y trámites en pestañas sueltas.',
+      en: 'Looking for internships for two people in Colombian and Chilean cities means comparing companies, distances, housing and paperwork across loose tabs.',
+    },
+    did: [
+      { es: 'Armé el globo 3D y el mapa de ciudad, con puntos y líneas entre dos lugares.', en: 'Built the 3D globe and the city map, with points and lines between two places.' },
+      { es: 'Cargué más de 160 lugares y ofertas públicas con filtros por perfil, distancia y stack.', en: 'Loaded 160+ places and public listings with filters by profile, distance and stack.' },
+      { es: 'Agregué vivienda y una lista de trámites por perfil.', en: 'Added housing and a paperwork checklist per profile.' },
+    ],
+    result: {
+      es: 'Sitio público que se usa también en el celular.',
+      en: 'Public site that also works on phones.',
+    },
+    tools: ['Next.js', 'TypeScript', 'Tailwind', 'react-globe.gl', 'MapLibre', 'Supabase'],
+    live: 'https://internship-finder-woad.vercel.app',
+    repo: 'https://github.com/Scorpwik/internship-finder',
+    media: 'planeta',
+    device: 'browser',
   },
   {
     slug: 'interact-2-hack',
+    cat: 'web',
     featured: true,
     year: '2026',
-    index: '03',
-    href: 'https://interact-2-hack.vercel.app',
-    repo: 'https://github.com/Scorpwik/interact-2-hack',
-    image: 'captures/interact.jpg',
-    imageAlt: 'Interact2Hack, acceso de staff',
-    accent: '#b57aff',
-    with: { es: 'Raymond Portilla', en: 'Raymond Portilla' },
-    title: { es: 'Interact2Hack', en: 'Interact2Hack' },
-    role: {
-      es: 'Herramienta de staff para un hackathon',
-      en: 'Hackathon staff tool',
-    },
+    title: 'Interact2Hack',
+    role: { es: 'Herramienta de staff para un hackathon', en: 'Hackathon staff tool' },
     summary: {
-      es: 'Proyecto final de Desarrollo Web 2 (USFQ). El estudiante ve qué le toca ahora; el administrador ve el cumplimiento. Yo: datos, reglas y servidor. Raymond Portilla: interfaz, diseño y QA. Next.js, TypeScript, Tailwind y Supabase.',
-      en: 'Final project for Web Development 2 (USFQ). Students see what is due now; admins see compliance. I handled data, rules and the server. Raymond Portilla: UI, design and QA. Next.js, TypeScript, Tailwind and Supabase.',
+      es: 'Cada persona del staff ve qué le toca ahora; la administración ve qué se cumplió.',
+      en: 'Each staff member sees what is due now; admins see what got done.',
     },
-    tags: ['Next.js', 'TypeScript', 'Tailwind', 'Supabase'],
+    problem: {
+      es: 'Un hackathon se reparte en muchas tareas y turnos. El staff necesita saber qué le toca ahora y la organización necesita ver si se cumple.',
+      en: 'A hackathon splits into many tasks and shifts. Staff need to know what is due now and the organizers need to see whether it gets done.',
+    },
+    did: [
+      { es: 'Diseñé los datos, las reglas de acceso y la lógica del servidor.', en: 'Designed the data, access rules and server logic.' },
+      { es: 'Raymond Portilla hizo la interfaz, el diseño y el QA. Trabajamos juntos en el repositorio.', en: 'Raymond Portilla did the interface, design and QA. We worked together in one repo.' },
+    ],
+    result: {
+      es: 'Proyecto final de Desarrollo Web 2 en la USFQ. En línea, con acceso por cuenta de staff.',
+      en: 'Final project for Web Development 2 at USFQ. Live, with staff sign-in.',
+    },
+    tools: ['Next.js', 'TypeScript', 'Tailwind', 'Supabase'],
+    live: 'https://interact-2-hack.vercel.app',
+    repo: 'https://github.com/Scorpwik/interact-2-hack',
+    team: { name: 'Raymond Portilla', note: { es: 'interfaz, diseño y QA', en: 'interface, design and QA' } },
+    media: 'interact',
+    device: 'browser',
+    note: { es: 'El video muestra la pantalla de acceso: el resto requiere cuenta de staff.', en: 'The loop shows the sign-in screen: the rest needs a staff account.' },
   },
-];
-
-export const bench: Project[] = [
   {
     slug: 'ferreteria-lozada',
+    cat: 'web',
     year: '2025',
-    index: '04',
-    href: 'https://pagina-web-ferreteria-lozada.vercel.app',
-    repo: 'https://github.com/Scorpwik/tienda-ferreteria-lozada',
-    image: 'captures/ferreteria.jpg',
-    imageAlt: 'Tienda web de Ferretería Lozada',
-    accent: '#c45c32',
-    title: { es: 'Ferretería Lozada', en: 'Ferretería Lozada' },
-    role: {
-      es: 'Tienda del local familiar en Chillogallo',
-      en: 'Storefront for the family hardware shop',
-    },
+    title: 'Ferretería Lozada',
+    role: { es: 'Tienda en línea del local familiar', en: 'Online store for the family shop' },
     summary: {
-      es: 'Catálogo, búsqueda, carrito y cotización en PDF que se coordina por WhatsApp. Panel de administración con Supabase. React, Vite, TypeScript, Tailwind y Edge Functions.',
-      en: 'Catalog, search, cart and a PDF quote coordinated over WhatsApp. Admin panel on Supabase. React, Vite, TypeScript, Tailwind and Edge Functions.',
+      es: 'Catálogo, carrito y cotización en PDF para una ferretería de Chillogallo, Quito.',
+      en: 'Catalog, cart and PDF quote for a hardware shop in Chillogallo, Quito.',
     },
-    tags: ['React', 'Vite', 'TypeScript', 'Supabase', 'Tailwind'],
+    problem: {
+      es: 'La ferretería de mi familia, en Chillogallo, necesitaba un catálogo en línea donde el cliente armara su pedido y lo coordinara por WhatsApp.',
+      en: "My family's hardware shop in Chillogallo needed an online catalog where customers could put an order together and coordinate it over WhatsApp.",
+    },
+    did: [
+      { es: 'Hice el catálogo con búsqueda y el carrito.', en: 'Built the catalog with search and the cart.' },
+      { es: 'La cotización sale en PDF y se envía por WhatsApp.', en: 'The quote comes out as a PDF and is sent over WhatsApp.' },
+      { es: 'Agregué un panel de administración para editar productos, con Supabase y Edge Functions.', en: 'Added an admin panel to edit products, using Supabase and Edge Functions.' },
+    ],
+    result: { es: 'Tienda en línea activa.', en: 'Online store, live.' },
+    tools: ['React', 'Vite', 'TypeScript', 'Tailwind', 'Supabase'],
+    live: 'https://pagina-web-ferreteria-lozada.vercel.app',
+    repo: 'https://github.com/Scorpwik/tienda-ferreteria-lozada',
+    media: 'ferreteria',
+    device: 'browser',
   },
   {
     slug: 'cartelera',
+    cat: 'web',
     year: '2025',
-    index: '05',
-    href: 'https://scorpwik.github.io/cartelera-de-peliculas/',
-    repo: 'https://github.com/Scorpwik/cartelera-de-peliculas',
-    image: 'captures/cartelera.jpg',
-    hoverImage: 'captures/cartelera-buscar.jpg',
-    imageAlt: 'Mi Cartelera Personal',
-    accent: '#e35b2a',
-    title: { es: 'Mi Cartelera', en: 'My Billboard' },
-    role: {
-      es: 'Lista personal de cine con TMDB',
-      en: 'Personal movie list with TMDB',
-    },
+    title: 'Mi Cartelera',
+    role: { es: 'Lista personal de cine con TMDB', en: 'Personal movie list with TMDB' },
     summary: {
-      es: 'Buscas títulos reales, los guardas con estado y estrellas, y armas una noche de película según el tiempo libre. React, Vite, Supabase y la API de TMDB.',
-      en: 'Search real titles, save status and stars, and build a movie night from leftover time. React, Vite, Supabase and the TMDB API.',
+      es: 'Buscas películas reales, las guardas con estado y estrellas, y armas una noche de cine.',
+      en: 'Search real movies, save them with a status and stars, and plan a movie night.',
     },
-    tags: ['React', 'Vite', 'Supabase', 'TMDB'],
+    problem: {
+      es: 'Las películas pendientes se pierden en chats y notas. Quería una lista propia con datos reales de cada título.',
+      en: 'Movies to watch get lost in chats and notes. I wanted my own list, with real data for each title.',
+    },
+    did: [
+      { es: 'Conecté la API de TMDB para buscar títulos con póster y datos.', en: 'Connected the TMDB API to search titles with posters and data.' },
+      { es: 'Cada película se guarda con estado y estrellas, en Supabase.', en: 'Each movie is saved with a status and stars, in Supabase.' },
+      { es: 'Una vista propone qué ver según el tiempo libre de la noche.', en: 'A view suggests what to watch based on the time you have that night.' },
+    ],
+    result: { es: 'App publicada en GitHub Pages, con cuenta de usuario.', en: 'App published on GitHub Pages, with user accounts.' },
+    tools: ['React', 'Vite', 'Supabase', 'TMDB API'],
+    live: 'https://scorpwik.github.io/cartelera-de-peliculas/',
+    repo: 'https://github.com/Scorpwik/cartelera-de-peliculas',
+    media: 'cartelera',
+    device: 'browser',
+    note: { es: 'El loop se arma con capturas de pantalla: la app requiere cuenta.', en: 'The loop is built from screenshots: the app needs an account.' },
   },
   {
     slug: 'tracker-gimnasio',
+    cat: 'web',
     year: '2025',
-    index: '06',
-    href: 'https://scorpwik.github.io/tracker-de-gimnasio/',
-    repo: 'https://github.com/Scorpwik/tracker-de-gimnasio',
-    image: 'captures/tracker.jpg',
-    imageAlt: 'Tracker de gimnasio, sesión de hoy',
-    accent: '#7c6cff',
-    title: { es: 'Tracker de gimnasio', en: 'Gym tracker' },
-    role: {
-      es: 'PWA para entrenar con el celular',
-      en: 'Mobile-first gym PWA',
-    },
+    title: 'Tracker de gimnasio',
+    role: { es: 'PWA para entrenar con el celular', en: 'Phone-first gym PWA' },
     summary: {
-      es: 'Rutinas, series, descanso, métricas y fotos de progreso. Guarda en el dispositivo y sincroniza con Firebase cuando hay red. React, Vite y PWA.',
-      en: 'Routines, sets, rest timers, metrics and progress photos. Stores on-device and syncs with Firebase when the network is there. React, Vite and PWA.',
+      es: 'Rutinas, series, descanso, métricas y fotos de progreso. Funciona sin red.',
+      en: 'Routines, sets, rest timers, metrics and progress photos. Works offline.',
     },
-    tags: ['React', 'Vite', 'Firebase', 'PWA'],
+    problem: {
+      es: 'En el gimnasio la señal es mala y las apps de rutinas piden conexión. Necesitaba registrar series sin depender de la red.',
+      en: 'Signal is bad at the gym and routine apps want a connection. I needed to log sets without depending on the network.',
+    },
+    did: [
+      { es: 'Rutinas por día, series con peso y repeticiones, y temporizador de descanso.', en: 'Routines by day, sets with weight and reps, and a rest timer.' },
+      { es: 'Guarda en el dispositivo y sincroniza con Firebase cuando vuelve la red.', en: 'Stores on the device and syncs with Firebase when the network is back.' },
+      { es: 'Métricas del cuerpo y fotos de progreso.', en: 'Body metrics and progress photos.' },
+    ],
+    result: { es: 'PWA instalable, publicada en GitHub Pages.', en: 'Installable PWA, published on GitHub Pages.' },
+    tools: ['React', 'Vite', 'Firebase', 'PWA'],
+    live: 'https://scorpwik.github.io/tracker-de-gimnasio/',
+    repo: 'https://github.com/Scorpwik/tracker-de-gimnasio',
+    media: 'tracker',
+    device: 'browser',
   },
   {
     slug: 'asistencia-baloncesto',
-    extra: true,
+    cat: 'web',
     year: '2025',
-    index: '07',
-    href: 'https://scorpwik.github.io/asistencia-baloncesto/',
-    repo: 'https://github.com/Scorpwik/asistencia-baloncesto',
-    image: 'captures/basket.jpg',
-    imageAlt: 'Asistencia de baloncesto',
-    accent: '#c9a227',
-    title: { es: 'Asistencia baloncesto', en: 'Basketball attendance' },
-    role: {
-      es: 'Pase de lista sincronizado con Sheets',
-      en: 'Roll call synced to Sheets',
-    },
+    title: 'Asistencia baloncesto',
+    role: { es: 'Pase de lista conectado a Google Sheets', en: 'Roll call connected to Google Sheets' },
     summary: {
-      es: 'Marcas presente, falta o atraso por horario y fecha. El registro vive en Google Sheets a través de Apps Script. HTML, CSS, JavaScript y PWA.',
-      en: 'Mark present, absent or late by schedule and date. Records live in Google Sheets via Apps Script. HTML, CSS, JavaScript and PWA.',
+      es: 'Marcas presente, falta o atraso por horario y fecha. El registro queda en una hoja de cálculo.',
+      en: 'Mark present, absent or late by schedule and date. The record lands in a spreadsheet.',
     },
-    tags: ['PWA', 'Apps Script', 'Google Sheets'],
+    problem: {
+      es: 'Pasar lista en los entrenamientos de baloncesto necesitaba algo rápido de usar y con un registro que se pueda revisar después.',
+      en: 'Taking roll at basketball practice needed something quick to use, with a record you can review later.',
+    },
+    did: [
+      { es: 'Lista de jugadores por horario con tres estados: presente, falta, atraso.', en: 'Player list by schedule with three states: present, absent, late.' },
+      { es: 'Cada registro se guarda en Google Sheets mediante Apps Script.', en: 'Each record is saved to Google Sheets through Apps Script.' },
+    ],
+    result: { es: 'App instalable, publicada en GitHub Pages.', en: 'Installable app, published on GitHub Pages.' },
+    tools: ['HTML', 'CSS', 'JavaScript', 'Apps Script', 'PWA'],
+    live: 'https://scorpwik.github.io/asistencia-baloncesto/',
+    repo: 'https://github.com/Scorpwik/asistencia-baloncesto',
+    media: 'basket',
+    device: 'browser',
   },
   {
     slug: 'uso-de-pantallas',
-    extra: true,
+    cat: 'web',
     year: '2025',
-    index: '08',
-    href: 'https://uso-de-pantallas.vercel.app',
+    title: 'Uso de pantallas',
+    role: { es: 'Informe de campo en una sola página', en: 'One-page field report' },
+    summary: {
+      es: 'Observación del uso del celular con niños en un patio de comidas de Quito.',
+      en: 'Observation of phone use with children in a food court in Quito.',
+    },
+    problem: {
+      es: 'Para el Taller de Investigación de la USFQ observé cómo se usa el celular con niños menores de 8 años en un centro comercial de Quito.',
+      en: 'For the USFQ research studio I observed how phones are used with children under 8 in a Quito mall.',
+    },
+    did: [
+      { es: 'Diseñé y programé el informe como una página larga con las observaciones.', en: 'Designed and coded the report as one long page with the observations.' },
+      { es: 'El contenido se edita con Decap CMS, sin tocar el código.', en: 'Content is edited with Decap CMS, without touching code.' },
+    ],
+    result: { es: 'Informe publicado en Vercel.', en: 'Report published on Vercel.' },
+    tools: ['Astro', 'Tailwind', 'Decap CMS'],
+    live: 'https://uso-de-pantallas.vercel.app',
     repo: 'https://github.com/Scorpwik/uso-de-pantallas',
-    image: 'captures/pantallas.jpg',
-    imageAlt: 'Informe Uso de pantallas',
-    accent: '#8a7a68',
-    title: { es: 'Uso de pantallas', en: 'Screen use' },
-    role: {
-      es: 'Informe de campo en una sola página',
-      en: 'One-page field report',
-    },
-    summary: {
-      es: 'Observación sobre el uso del celular con niños en espacios públicos de Quito. Astro, Tailwind, Decap CMS, GSAP y Lenis. Taller de Investigación, USFQ.',
-      en: 'Field notes on phone use with children in public spaces in Quito. Astro, Tailwind, Decap CMS, GSAP and Lenis. Research studio, USFQ.',
-    },
-    tags: ['Astro', 'Tailwind', 'Decap CMS', 'GSAP'],
+    media: 'pantallas',
+    device: 'browser',
   },
 ];
 
-export const lab: Project[] = [
-  {
-    slug: 'nave',
-    lab: true,
-    year: '2024',
-    index: 'L1',
-    repo: 'https://github.com/Scorpwik/demo-videojuego-nave',
-    image: 'captures/nave.jpg',
-    imageAlt: 'Space Shooter en Processing',
-    accent: '#d08955',
-    title: { es: 'Space Shooter', en: 'Space Shooter' },
-    role: {
-      es: 'Demo de naves en Processing',
-      en: 'Processing spaceship demo',
-    },
-    summary: {
-      es: 'Nave, enemigos, power-ups, niveles y audio. Sketch en Processing (Java). Se corre en el IDE; no hay build web.',
-      en: 'Ship, enemies, power-ups, levels and audio. Processing (Java) sketch. Runs in the IDE; no web build.',
-    },
-    tags: ['Processing', 'Java'],
-  },
-  {
-    slug: 'cartas',
-    lab: true,
-    year: '2025',
-    index: 'L2',
-    href: 'https://scorpwik.github.io/juego-de-mesa-cartas/',
-    repo: 'https://github.com/Scorpwik/juego-de-mesa-cartas',
-    image: 'captures/cartas.jpg',
-    imageAlt: 'Juego de mesa de cartas',
-    accent: '#e3c56a',
-    title: { es: 'Mesa de cartas', en: 'Card table' },
-    role: {
-      es: 'Tres mazos para una ronda en grupo',
-      en: 'Three decks for a group round',
-    },
-    summary: {
-      es: 'Reto, adivinanza y categoría. Sorteo sin repetir hasta agotar el mazo, volteo y cuenta regresiva. HTML, CSS y JavaScript.',
-      en: 'Challenge, riddle and category decks. Draw without repeats until empty, flip and countdown. HTML, CSS and JavaScript.',
-    },
-    tags: ['HTML', 'CSS', 'JavaScript'],
-  },
-  {
-    slug: 'unity',
-    lab: true,
-    year: '2025',
-    index: 'L3',
-    image: 'captures/unity.jpg',
-    imageAlt: 'Prácticas de Unity',
-    accent: '#9aa4b2',
-    title: { es: 'Prácticas Unity', en: 'Unity studio' },
-    role: {
-      es: 'Programación 2 · C# y URP',
-      en: 'Programming 2 · C# and URP',
-    },
-    summary: {
-      es: 'Escenas de personaje, terrenos, raycasting y un juego con energía, arma y NavMesh. Curso USFQ. Repositorio de clase, sin demo pública.',
-      en: 'Character scenes, terrains, raycasting and a game with energy, weapons and NavMesh. USFQ coursework. Class repo, no public demo.',
-    },
-    tags: ['Unity 6', 'C#', 'URP'],
-  },
+export type Entry = {
+  id: string;
+  cat: Cat;
+  year?: string;
+  title: L;
+  role: L;
+  href: string;
+  external?: boolean;
+};
+
+/** Entradas del índice que viven en otras secciones de la página. */
+export const sectionEntries: Entry[] = [
+  { id: 'bypass', cat: 'foto', year: '2025', title: { es: 'Bypass', en: 'Bypass' }, role: { es: 'Serie en blanco y negro, 9 fotos', en: 'Black and white series, 9 photos' }, href: '#foto-bypass' },
+  { id: 'imponencia', cat: 'foto', year: '2024', title: { es: 'Imponencia Natural', en: 'Natural Grandeur' }, role: { es: 'Aves de Ecuador, 8 fotos', en: 'Birds of Ecuador, 8 photos' }, href: '#foto-imponencia' },
+  { id: 'galapagos', cat: 'video', year: '', title: { es: 'Galápagos para niños', en: 'Galápagos for kids' }, role: { es: 'Tres clips animados de clase', en: 'Three animated class clips' }, href: '#video-galapagos' },
+  { id: 'videoclip', cat: 'video', year: '', title: { es: 'Videoclip 3D', en: '3D music video' }, role: { es: 'Viaje espacial en After Effects', en: 'Space travel in After Effects' }, href: '#video-extra' },
+  { id: 'compost', cat: 'video', year: '', title: { es: 'Compost educativo', en: 'Educational compost video' }, role: { es: 'Video vertical, 20 s', en: 'Vertical video, 20 s' }, href: '#video-extra' },
+  { id: 'nave', cat: 'juegos', year: '', title: { es: 'Space Shooter', en: 'Space Shooter' }, role: { es: 'Juego de naves en Processing', en: 'Spaceship game in Processing' }, href: '#lab-nave' },
+  { id: 'cartas', cat: 'juegos', year: '', title: { es: 'Mesa de cartas', en: 'Card table' }, role: { es: 'Juego de mesa con tres mazos', en: 'Table game with three decks' }, href: '#lab-cartas' },
+  { id: 'unity', cat: 'juegos', year: '', title: { es: 'Prácticas de Unity', en: 'Unity practice' }, role: { es: 'Programación 2, C#', en: 'Programming 2, C#' }, href: '#lab-unity' },
 ];
 
-export const stackWeb = [
-  'Next.js',
-  'TypeScript',
-  'React',
-  'Tailwind',
-  'Supabase',
-  'Vercel',
-  'Astro',
-  'Vite',
-];
-
-export const stackCraft = [
-  'Fotografía',
-  'Photoshop',
-  'Lightroom',
-  'Premiere',
-  'After Effects',
-  'Illustrator',
-  'Processing',
-  'Unity',
-];
+export const catLabels: Record<'todo' | Cat, L> = {
+  todo: { es: 'Todo', en: 'All' },
+  web: { es: 'Web', en: 'Web' },
+  foto: { es: 'Foto', en: 'Photo' },
+  video: { es: 'Video y motion', en: 'Video & motion' },
+  juegos: { es: 'Juegos', en: 'Games' },
+};

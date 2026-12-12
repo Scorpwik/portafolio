@@ -1,0 +1,71 @@
+---
+import { Picture } from 'astro:assets';
+import { classClips, finalWork, videoCopy, extras, type YT } from '../data/media';
+import { withBase } from '../lib/paths';
+import T from './T.astro';
+
+const thumbs = import.meta.glob<{ default: ImageMetadata }>('../assets/video/*.jpg', { eager: true });
+const thumb = (id: string) => thumbs[`../assets/video/${id}.jpg`].default;
+---
+
+<section class="section" id="video">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow"><T t={{ es: 'Animación y edición', en: 'Animation and editing' }} /></p>
+      <h2 class="h2"><T t={{ es: 'Video y motion', en: 'Video & motion' }} /></h2>
+    </header>
+
+    <div class="series" id="video-galapagos">
+      <div class="series-head">
+        <h3 class="h3"><T t={{ es: 'Galápagos para niños', en: 'Galápagos for kids' }} /></h3>
+        <p><T t={videoCopy.galapagos} /></p>
+      </div>
+      <div class="yt-grid">
+        {classClips.map((v) => (
+          <figure class="yt">
+            <a class="yt-play" href={`https://youtu.be/${v.id}`} data-yt={v.id} data-title={v.title} rel="noopener">
+              <Picture src={thumb(v.id)} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640, 800]} sizes="(min-width: 1024px) 30vw, 90vw" loading="lazy" />
+              <span class="yt-btn" aria-hidden="true"></span>
+              <span class="sr-only"><T t={{ es: 'Reproducir', en: 'Play' }} />: {v.title}</span>
+            </a>
+            <figcaption><T t={v.label} as="strong" /> <T t={v.desc} /></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+
+    <div class="series" id="video-final">
+      <div class="yt-grid yt-grid-one">
+        <figure class="yt">
+          <a class="yt-play" href={`https://youtu.be/${finalWork.id}`} data-yt={finalWork.id} data-title={finalWork.title} rel="noopener">
+            <Picture src={thumb(finalWork.id)} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640, 800]} sizes="(min-width: 1024px) 40vw, 90vw" loading="lazy" />
+            <span class="yt-btn" aria-hidden="true"></span>
+            <span class="sr-only"><T t={{ es: 'Reproducir', en: 'Play' }} />: {finalWork.title}</span>
+          </a>
+          <figcaption><T t={finalWork.label} as="strong" /> <T t={finalWork.desc} /></figcaption>
+        </figure>
+        <div class="series-head">
+          <h3 class="h3"><T t={finalWork.label} /></h3>
+          <p><T t={{ es: 'Los videos se cargan de YouTube solo cuando los reproduces.', en: 'Videos load from YouTube only when you play them.' }} /></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="series" id="video-extra">
+      <div class="series-head">
+        <h3 class="h3"><T t={{ es: 'Más piezas', en: 'More pieces' }} /></h3>
+      </div>
+      <div class="extras">
+        {extras.map((x) => (
+          <figure class:list={['extra', x.id]}>
+            <div class="extra-screen" style={`aspect-ratio:${x.ratio}`}>
+              <img src={withBase(`media/${x.src}-poster.webp`)} alt="" width={x.id === 'compost' ? 540 : 960} height={x.id === 'compost' ? 960 : 540} loading="lazy" decoding="async" />
+              <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster={withBase(`media/${x.src}-poster.webp`)} data-src={withBase(`media/${x.src}.mp4`)}></video>
+            </div>
+            <figcaption><T t={x.title} as="strong" /> <T t={x.desc} /></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

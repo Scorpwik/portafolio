@@ -1,19 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
-import Contact from '../components/Contact.astro';
-import Encargos from '../components/Encargos.astro';
 import Hero from '../components/Hero.astro';
+import Work from '../components/Work.astro';
+import Photo from '../components/Photo.astro';
+import Video from '../components/Video.astro';
 import Lab from '../components/Lab.astro';
-import Oficio from '../components/Oficio.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import { getImage } from 'astro:assets';
+import { portrait } from '../data/site';
+
+const widths = [360, 540, 720];
+const imgs = await Promise.all(widths.map((w) => getImage({ src: portrait, width: w, format: 'webp' })));
+const srcset = imgs.map((i, k) => `${i.src} ${widths[k]}w`).join(', ');
 ---
 
 <Base
-  title="Joshua Lozada · El Taller"
-  description="Estudiante de Diseño de Medios Interactivos (USFQ). Desarrollo web con Next.js, TypeScript, Tailwind, Supabase y Vercel. Quito, Ecuador."
+  title="Joshua Lozada · Diseñador de medios interactivos"
+  titleEn="Joshua Lozada · Interactive media designer"
+  description="Soy Joshua, estudio Diseño de Medios Interactivos en la USFQ (Quito). Programo apps web, fotografío aves y hago animación. Busco pasantías y proyectos freelance de desarrollo web."
+  descriptionEn="I'm Joshua, I study Interactive Media Design at USFQ (Quito). I build web apps, photograph birds and animate. Looking for internships and freelance web development."
 >
+  <link slot="head" rel="preload" as="image" imagesrcset={srcset} imagesizes="(min-width: 1024px) 34vw, 70vw" fetchpriority="high" />
   <Hero />
-  <Oficio />
-  <Encargos />
+  <Work />
+  <Photo />
+  <Video />
   <Lab />
+  <About />
   <Contact />
 </Base>

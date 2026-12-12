@@ -1,0 +1,11 @@
+---
+import type { L } from '../data/site';
+interface Props {
+  t: L;
+  as?: string;
+  class?: string;
+}
+const { t, as: Tag = 'span', class: cls } = Astro.props;
+---
+
+<Tag class={cls} data-en={t.en}>{t.es}</Tag>

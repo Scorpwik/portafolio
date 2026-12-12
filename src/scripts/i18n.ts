@@ -1,49 +1,59 @@
-import type { CopyKey, Lang } from '../data/i18n';
-import { i18n } from '../data/i18n';
+type Lang = 'es' | 'en';
 
-const STORAGE = 'el-taller-lang';
+const ATTRS = ['alt', 'aria-label', 'title'];
 
-function isLang(value: string | null): value is Lang {
-  return value === 'es' || value === 'en';
-}
+function apply(lang: Lang) {
+  const root = document.documentElement;
+  root.lang = lang;
+  root.dataset.lang = lang;
 
-export function currentLang(): Lang {
-  const stored = localStorage.getItem(STORAGE);
-  if (isLang(stored)) return stored;
-  return 'es';
-}
-
-export function applyLang(lang: Lang): void {
-  localStorage.setItem(STORAGE, lang);
-  document.documentElement.lang = lang;
-  document.documentElement.dataset.lang = lang;
-
-  document.querySelectorAll<HTMLElement>('[data-i]').forEach((node) => {
-    const key = node.dataset.i as CopyKey | undefined;
-    if (!key || !(key in i18n[lang])) return;
-    node.textContent = i18n[lang][key];
+  document.querySelectorAll<HTMLElement>('[data-en]').forEach((el) => {
+    if (el.dataset.es === undefined) el.dataset.es = el.textContent ?? '';
+    el.textContent = lang === 'en' ? (el.dataset.en as string) : (el.dataset.es as string);
   });
-
-  document.querySelectorAll<HTMLElement>('[data-i-es]').forEach((node) => {
-    const next = lang === 'en' ? node.dataset.iEn : node.dataset.iEs;
-    if (typeof next === 'string') node.textContent = next;
-  });
-
-  document.querySelectorAll<HTMLImageElement>('[data-alt-es]').forEach((img) => {
-    const next = lang === 'en' ? img.dataset.altEn : img.dataset.altEs;
-    if (typeof next === 'string') img.alt = next;
-  });
-
-  const toggle = document.querySelector('[data-lang-toggle]');
-  if (toggle) {
-    toggle.setAttribute('aria-label', i18n[lang].lang_label);
-    toggle.textContent = i18n[lang].lang;
+  for (const a of ATTRS) {
+    document.querySelectorAll<HTMLElement>(`[data-en-${a}]`).forEach((el) => {
+      const key = `es${a.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase())}`;
+      if (el.dataset[key] === undefined) el.dataset[key] = el.getAttribute(a) ?? '';
+      el.setAttribute(a, lang === 'en' ? (el.getAttribute(`data-en-${a}`) as string) : (el.dataset[key] as string));
+    });
   }
+
+  const titleEn = document.querySelector<HTMLMetaElement>('meta[name="x-title-en"]');
+  const descEn = document.querySelector<HTMLMetaElement>('meta[name="x-description-en"]');
+  const desc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+  if (titleEn) {
+    const t = document.documentElement as HTMLElement & { _titleEs?: string; _descEs?: string };
+    t._titleEs ??= document.title;
+    document.title = lang === 'en' ? titleEn.content : t._titleEs;
+    if (desc && descEn) {
+      t._descEs ??= desc.content;
+      desc.content = lang === 'en' ? descEn.content : t._descEs;
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-set-lang]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.setLang === lang));
+  });
+  document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
 }
 
-export function initI18n(): void {
-  applyLang(currentLang());
-  document.querySelector('[data-lang-toggle]')?.addEventListener('click', () => {
-    applyLang(currentLang() === 'es' ? 'en' : 'es');
+export function initI18n() {
+  let lang: Lang = 'es';
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    const saved = localStorage.getItem('lang');
+    if (q === 'en' || q === 'es') lang = q;
+    else if (saved === 'en' || saved === 'es') lang = saved;
+  } catch {}
+  document.querySelectorAll<HTMLButtonElement>('[data-set-lang]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const next = b.dataset.setLang as Lang;
+      try {
+        localStorage.setItem('lang', next);
+      } catch {}
+      apply(next);
+    });
   });
+  if (lang === 'en') apply('en');
 }
