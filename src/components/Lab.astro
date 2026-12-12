@@ -1,0 +1,41 @@
+---
+import { lab } from '../data/media';
+import { withBase } from '../lib/paths';
+import T from './T.astro';
+---
+
+<section class="section" id="laboratorio">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow"><T t={{ es: 'Juegos y prácticas', en: 'Games and practice' }} /></p>
+      <h2 class="h2"><T t={{ es: 'Laboratorio', en: 'Lab' }} /></h2>
+    </header>
+    <div class="lab">
+      {lab.map((l) => (
+        <article class="lab-item" id={l.anchor}>
+          <div class="lab-screen">
+            {l.video ? (
+              <div class="device-screen" style="aspect-ratio:16 / 10">
+                <img src={withBase(`media/${l.video}-poster.jpg`)} alt="" loading="lazy" decoding="async" />
+                <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster={withBase(`media/${l.video}-poster.jpg`)} data-src={withBase(`media/${l.video}.mp4`)}></video>
+              </div>
+            ) : (
+              <div class="device-screen" style="aspect-ratio:16 / 10">
+                <img src={withBase(l.still!)} alt="" loading="lazy" decoding="async" />
+              </div>
+            )}
+          </div>
+          <div class="lab-body">
+            <h3 class="h3"><T t={l.title} /></h3>
+            <p><T t={l.desc} /></p>
+            <ul class="tags">{l.tags.map((t) => <li>{t}</li>)}</ul>
+            <p class="card-links">
+              {l.live && <a href={l.live} rel="noopener"><T t={{ es: 'Jugar', en: 'Play' }} /> ↗</a>}
+              {l.repo && <a href={l.repo} rel="noopener"><T t={{ es: 'Código', en: 'Code' }} /> ↗</a>}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

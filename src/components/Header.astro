@@ -1,0 +1,30 @@
+---
+import { nav } from '../data/site';
+import { withBase } from '../lib/paths';
+import T from './T.astro';
+const home = withBase();
+---
+
+<header class="site-header">
+  <div class="header-row">
+    <a class="brand" href={home} aria-label="Joshua Lozada">
+      <span class="brand-mark" aria-hidden="true">JL</span>
+      <span class="brand-name">Joshua Lozada</span>
+    </a>
+    <div class="header-tools">
+      <button type="button" class="tool" id="motion-toggle" aria-pressed="false" hidden>
+        <span class="tool-dot" aria-hidden="true"></span>
+        <span data-motion-label>Movimiento</span>
+      </button>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+  <nav class="site-nav" aria-label="Principal">
+    {nav.map((n) => (
+      <a href={`${home}#${n.id}`}><T t={n.label} /></a>
+    ))}
+  </nav>
+</header>

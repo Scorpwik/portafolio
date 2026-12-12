@@ -1,0 +1,79 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import { series, gear } from '../data/media';
+import T from './T.astro';
+
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/*/*.jpg', { eager: true });
+
+const sets = await Promise.all(
+  series.map(async (s) => {
+    const items = await Promise.all(
+      Array.from({ length: s.count }, async (_, i) => {
+        const src = all[`../assets/${s.dir}/${s.prefix}${i + 1}.jpg`].default;
+        const full = await getImage({ src, width: 1600, format: 'webp', quality: 78 });
+        return { src, full: full.src, n: i + 1 };
+      }),
+    );
+    return { ...s, items };
+  }),
+);
+---
+
+<section class="section" id="foto">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow"><T t={{ es: 'Fotografía', en: 'Photography' }} /> · 17</p>
+      <h2 class="h2"><T t={{ es: 'Foto', en: 'Photo' }} /></h2>
+      <p class="section-note"><T t={gear} /></p>
+    </header>
+
+    {sets.map((s) => (
+      <div class="series" id={s.anchor} data-series={s.id}>
+        <div class="series-head">
+          <h3 class="h3">«{s.title}» <span class="year">{s.year}</span></h3>
+          <p><T t={s.blurb} /></p>
+        </div>
+        <ul class="gallery">
+          {s.items.map((it, i) => (
+            <li style={`aspect-ratio:${it.src.width} / ${it.src.height}`}>
+              <button
+                type="button"
+                class="shot"
+                data-full={it.full}
+                data-index={i}
+                data-w={it.src.width}
+                data-h={it.src.height}
+                data-caption={`«${s.title}» ${s.year} · ${i + 1}/${s.count}`}
+                aria-label={`${s.title} ${i + 1}/${s.count}`}
+              >
+                <Picture
+                  src={it.src}
+                  alt={`${s.alt.es} ${i + 1}`}
+                  data-en-alt={`${s.alt.en} ${i + 1}`}
+                  formats={['avif', 'webp']} fallbackFormat="webp"
+                  widths={[320, 480, 720]}
+                  sizes="(min-width: 1024px) 24vw, (min-width: 640px) 33vw, 50vw"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Galería">
+    <div class="lb-top">
+      <p class="lb-count" id="lb-count"></p>
+      <button type="button" class="lb-btn" id="lb-close" aria-label="Cerrar" data-en-aria-label="Close">✕</button>
+    </div>
+    <div class="lb-stage">
+      <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Anterior" data-en-aria-label="Previous">←</button>
+      <img id="lb-img" alt="" />
+      <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Siguiente" data-en-aria-label="Next">→</button>
+    </div>
+    <p class="lb-caption" id="lb-caption"></p>
+  </dialog>
+</section>

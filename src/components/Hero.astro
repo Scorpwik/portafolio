@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import { hero, portrait, contact } from '../data/site';
+import T from './T.astro';
+---
+
+<section class="hero" id="inicio">
+  <canvas class="net" id="net" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span><T t={hero.eyebrow} /></p>
+      <h1 class="hero-title"><T t={hero.title} /></h1>
+      <p class="hero-lead"><T t={hero.lead} /></p>
+      <p class="hero-seek"><T t={hero.seeking} /></p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="#trabajo"><T t={{ es: 'Ver trabajo', en: 'See work' }} /></a>
+        <a class="btn" href={contact.linkedin} rel="noopener">LinkedIn</a>
+        <a class="btn" href={`mailto:${contact.email}`}><T t={{ es: 'Escríbeme', en: 'Write to me' }} /></a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <Image
+        src={portrait}
+        alt={hero.portraitAlt.es}
+        data-en-alt={hero.portraitAlt.en}
+        widths={[360, 540, 720]}
+        sizes="(min-width: 1024px) 34vw, 70vw"
+        format="webp"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <ul class="hero-tags" aria-label="Disciplinas">
+        <li data-node="web">Web</li>
+        <li data-node="foto">Foto</li>
+        <li data-node="video">Video</li>
+        <li data-node="juegos"><T t={{ es: 'Juegos', en: 'Games' }} /></li>
+      </ul>
+    </figure>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {[0, 1].map(() => (
+      <span>Next.js · React · Supabase · Lightroom · After Effects · Processing · Unity · Canon EOS 90D · Astro · Tailwind · Photoshop · C# · </span>
+    ))}
+  </div>
+</div>

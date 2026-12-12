@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import Device from '../../components/Device.astro';
+import T from '../../components/T.astro';
+import { projects, catLabels } from '../../data/projects';
+import { withBase } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { p, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { p, next } = Astro.props;
+const home = withBase();
+---
+
+<Base
+  title={`${p.title} · Joshua Lozada`}
+  titleEn={`${p.title} · Joshua Lozada`}
+  description={p.summary.es}
+  descriptionEn={p.summary.en}
+  image={withBase(`media/${p.media}-poster.jpg`)}
+>
+  <article class="project">
+    <div class="wrap">
+      <p class="crumb"><a href={`${home}#trabajo`}>← <T t={{ es: 'Trabajo', en: 'Work' }} /></a></p>
+      <header class="project-head">
+        <p class="eyebrow">{p.year} · <T t={catLabels[p.cat]} /></p>
+        <h1 class="project-title">{p.title}</h1>
+        <p class="project-role"><T t={p.role} /></p>
+        <p class="cta-row">
+          {p.live && <a class="btn btn-solid" href={p.live} rel="noopener"><T t={{ es: 'Abrir sitio', en: 'Open site' }} /> ↗</a>}
+          {p.repo && <a class="btn" href={p.repo} rel="noopener"><T t={{ es: 'Código', en: 'Code' }} /> ↗</a>}
+        </p>
+      </header>
+
+      <div class="project-device">
+        <Device media={p.media} alt={p.title} url={p.live} kind={p.device} loading="eager" />
+        {p.note && <p class="note"><T t={p.note} /></p>}
+      </div>
+
+      <div class="project-body">
+        <section>
+          <h2 class="h4"><T t={{ es: 'Problema', en: 'Problem' }} /></h2>
+          <T t={p.problem} as="p" />
+        </section>
+        <section>
+          <h2 class="h4"><T t={{ es: 'Qué hice', en: 'What I did' }} /></h2>
+          <ul class="list">
+            {p.did.map((d) => <li><T t={d} /></li>)}
+          </ul>
+          {p.team && (
+            <p class="team"><T t={{ es: 'Proyecto en equipo con', en: 'Team project with' }} /> <strong>{p.team.name}</strong> (<T t={p.team.note} />).</p>
+          )}
+        </section>
+        <section>
+          <h2 class="h4"><T t={{ es: 'Herramientas', en: 'Tools' }} /></h2>
+          <ul class="tags">{p.tools.map((t) => <li>{t}</li>)}</ul>
+        </section>
+        <section>
+          <h2 class="h4"><T t={{ es: 'Resultado', en: 'Result' }} /></h2>
+          <T t={p.result} as="p" />
+        </section>
+        <section>
+          <h2 class="h4"><T t={{ es: 'Enlaces', en: 'Links' }} /></h2>
+          <ul class="list">
+            {p.live && <li><a href={p.live} rel="noopener">{p.live.replace(/^https?:\/\//, '')} ↗</a></li>}
+            {p.repo && <li><a href={p.repo} rel="noopener">{p.repo.replace(/^https?:\/\//, '')} ↗</a></li>}
+          </ul>
+        </section>
+      </div>
+
+      <nav class="project-next" aria-label="Siguiente proyecto">
+        <a href={withBase(`proyectos/${next.slug}/`)}>
+          <span class="eyebrow"><T t={{ es: 'Siguiente proyecto', en: 'Next project' }} /></span>
+          <span class="next-title">{next.title} →</span>
+        </a>
+      </nav>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/paths';
+import T from '../components/T.astro';
+---
+
+<Base title="404 · Joshua Lozada" titleEn="404 · Joshua Lozada" description="Página no encontrada." descriptionEn="Page not found.">
+  <section class="section">
+    <div class="wrap">
+      <h1 class="h2">404</h1>
+      <p class="hero-lead"><T t={{ es: 'Esa página no existe.', en: 'That page does not exist.' }} /></p>
+      <p class="cta-row"><a class="btn btn-solid" href={withBase()}><T t={{ es: 'Volver al inicio', en: 'Back home' }} /></a></p>
+    </div>
+  </section>
+</Base>

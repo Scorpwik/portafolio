@@ -1,0 +1,17 @@
+---
+import { contact, contactCopy } from '../data/site';
+import T from './T.astro';
+---
+
+<section class="section contact" id="contacto">
+  <div class="wrap">
+    <p class="eyebrow"><T t={{ es: 'Contacto', en: 'Contact' }} /></p>
+    <h2 class="contact-title"><T t={contactCopy.title} /></h2>
+    <p class="contact-text"><T t={contactCopy.text} /></p>
+    <a class="contact-mail" href={`mailto:${contact.email}`}>{contact.email}</a>
+    <p class="cta-row">
+      <a class="btn" href={contact.linkedin} rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href={contact.github} rel="noopener">GitHub ↗</a>
+    </p>
+  </div>
+</section>
