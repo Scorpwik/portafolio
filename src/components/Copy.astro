@@ -1,0 +1,12 @@
+---
+import { i18n, type CopyKey } from '../data/i18n';
+
+interface Props {
+  k: CopyKey;
+  class?: string;
+}
+
+const { k, class: className } = Astro.props;
+---
+
+<span class={className} data-i={k}>{i18n.es[k]}</span>

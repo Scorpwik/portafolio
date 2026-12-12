@@ -1,0 +1,36 @@
+---
+import { withBase } from '../lib/paths';
+import Copy from './Copy.astro';
+---
+
+<header
+  class="fixed inset-x-0 top-0 z-30 border-b border-copper/20 bg-soot/80 backdrop-blur-md"
+>
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 md:px-8">
+    <a href={withBase()} class="font-display text-lg tracking-tight text-paper">
+      <span class="text-copper">El</span> Taller
+    </a>
+    <nav class="hidden items-center gap-6 font-mono text-[11px] uppercase tracking-[0.18em] text-muted md:flex" aria-label="Secciones">
+      <a class="transition-colors hover:text-copper" href="#oficio"><Copy k="nav_oficio" /></a>
+      <a class="transition-colors hover:text-copper" href="#encargos"><Copy k="nav_encargos" /></a>
+      <a class="transition-colors hover:text-copper" href="#lab"><Copy k="nav_lab" /></a>
+      <a class="transition-colors hover:text-copper" href="#contacto"><Copy k="nav_contacto" /></a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        data-lang-toggle
+        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-copper/40 px-3 font-mono text-[11px] uppercase tracking-[0.16em] text-paper transition-colors hover:bg-copper hover:text-soot"
+        aria-label="Cambiar a inglés"
+      >
+        EN
+      </button>
+      <a
+        href="#contacto"
+        class="hidden min-h-11 items-center rounded-full bg-copper px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-soot sm:inline-flex"
+      >
+        <Copy k="nav_contacto" />
+      </a>
+    </div>
+  </div>
+</header>
