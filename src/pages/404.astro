@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/paths';
+---
+
+<Base title="No encontrado · El Taller" description="Esa página no está en el taller.">
+  <section class="px-5 py-36 md:px-8">
+    <p class="font-mono text-[11px] uppercase tracking-[0.28em] text-copper">404</p>
+    <h1 class="mt-4 font-display text-6xl text-paper">Esa pieza no está en el banco.</h1>
+    <a class="mt-8 inline-block text-copper" href={withBase()}>Volver al taller</a>
+  </section>
+</Base>
