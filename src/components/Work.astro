@@ -17,11 +17,11 @@ const cover: Record<string, ImageMetadata> = {
 };
 
 const localImg: Record<string, string> = {
-  videoclip: 'media/videoclip3d-poster.jpg',
-  compost: 'media/compost-poster.jpg',
-  nave: 'media/nave-poster.jpg',
-  cartas: 'media/cartas-poster.jpg',
-  unity: 'media/unity-poster.jpg',
+  videoclip: 'media/videoclip3d-poster.webp',
+  compost: 'media/compost-poster.webp',
+  nave: 'media/nave-poster.webp',
+  cartas: 'media/cartas-poster.webp',
+  unity: 'media/unity-poster.webp',
 };
 
 const cats: ('todo' | Cat)[] = ['todo', 'web', 'foto', 'video', 'juegos'];
@@ -97,7 +97,7 @@ let n = 0;
                 {e.id === 'bypass' || e.id === 'imponencia' || e.id === 'galapagos' ? (
                   <Picture src={cover[e.id]} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[400, 640]} sizes="(min-width: 1024px) 30vw, 90vw" loading="lazy" />
                 ) : (
-                  <img src={withBase(localImg[e.id])} alt="" loading="lazy" decoding="async" />
+                  <img src={withBase(localImg[e.id])} alt="" width="960" height="600" loading="lazy" decoding="async" />
                 )}
               </div>
             </a>

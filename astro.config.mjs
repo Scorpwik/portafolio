@@ -5,6 +5,7 @@ export default defineConfig({
   site: 'https://scorpwik.github.io',
   base: '/portafolio-web-v1/',
   trailingSlash: 'always',
+  build: { inlineStylesheets: 'always' },
   vite: {
     plugins: [tailwindcss()],
   },

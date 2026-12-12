@@ -147,6 +147,6 @@ export const lab = [
       en: 'Programming 2 exercises in Unity 6 and C#: character, terrains, raycasting and a game with energy, weapon and NavMesh. Class repo, no public demo.',
     },
     tags: ['Unity 6', 'C#'],
-    still: 'media/unity-poster.jpg',
+    still: 'media/unity-poster.webp',
   },
 ];

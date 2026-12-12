@@ -1,21 +1,25 @@
 import { initI18n } from './i18n';
-import { initMotionToggle, motionOn, onMotionChange } from './motion';
-import { initMedia } from './media';
-import { initNetwork } from './network';
-import { initFilters } from './filters';
-import { initLightbox } from './lightbox';
-import { initYouTube } from './youtube';
-import { initReveal } from './reveal';
+
+const idle = (fn: () => void) =>
+  'requestIdleCallback' in window ? (window as Window).requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200);
 
 export function boot() {
   initI18n();
-  initMotionToggle();
-  initMedia();
-  initNetwork();
-  initFilters();
-  initLightbox();
-  initYouTube();
-  initReveal();
+  idle(async () => {
+    const [{ initMedia }, { initFilters }, { initYouTube }, { initReveal }] = await Promise.all([
+      import('./media'),
+      import('./filters'),
+      import('./youtube'),
+      import('./reveal'),
+    ]);
+    initMedia();
+    initFilters();
+    initYouTube();
+    initReveal();
+  });
+  idle(async () => {
+    const [{ initNetwork }, { initLightbox }] = await Promise.all([import('./network'), import('./lightbox')]);
+    initNetwork();
+    initLightbox();
+  });
 }
-
-export { motionOn, onMotionChange };

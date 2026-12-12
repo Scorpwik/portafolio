@@ -1,4 +1,4 @@
-import { motionOn, onMotionChange } from './motion';
+import { motionOn } from './motion';
 
 type P = { x: number; y: number; vx: number; vy: number };
 
@@ -15,8 +15,11 @@ export function initNetwork() {
   let h = 0;
   let pts: P[] = [];
   let anchors: { x: number; y: number }[] = [];
+  let holes: { x: number; y: number; w: number; h: number }[] = [];
   const mouse = { x: -9999, y: -9999, on: false };
   let raf = 0;
+  let last = 0;
+  const frameGap = coarse ? 1000 / 30 : 0;
   let inView = true;
 
   const measure = () => {
@@ -39,6 +42,10 @@ export function initNetwork() {
 
   const readAnchors = () => {
     const hr = hero.getBoundingClientRect();
+    holes = Array.from(hero.querySelectorAll<HTMLElement>('.hero-title, .hero-lead, .hero-seek, .cta-row, .hero-photo > img')).map((el) => {
+      const r = el.getBoundingClientRect();
+      return { x: r.left - hr.left - 8, y: r.top - hr.top - 4, w: r.width + 16, h: r.height + 8 };
+    });
     anchors = Array.from(hero.querySelectorAll<HTMLElement>('[data-node]')).map((el) => {
       const r = el.getBoundingClientRect();
       return { x: r.left - hr.left + r.width / 2, y: r.top - hr.top + r.height / 2 };
@@ -48,7 +55,12 @@ export function initNetwork() {
   const LINK = coarse ? 110 : 140;
   const CURSOR = 190;
 
-  const draw = () => {
+  const draw = (now = 0) => {
+    if (frameGap && raf && now - last < frameGap - 1) {
+      raf = requestAnimationFrame(draw);
+      return;
+    }
+    last = now;
     ctx.clearRect(0, 0, w, h);
     const live = motionOn();
     if (live) {
@@ -117,6 +129,7 @@ export function initNetwork() {
       }
       ctx.strokeStyle = 'rgba(200,255,61,.55)';
     }
+    for (const hl of holes) ctx.clearRect(hl.x, hl.y, hl.w, hl.h);
     raf = 0;
     if (live && inView && !document.hidden) raf = requestAnimationFrame(draw);
   };
@@ -142,7 +155,6 @@ export function initNetwork() {
     if (inView) kick();
   }).observe(hero);
   document.addEventListener('visibilitychange', kick);
-  onMotionChange(kick);
 
   let t: number;
   new ResizeObserver(() => {

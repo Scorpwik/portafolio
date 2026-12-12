@@ -59,8 +59,8 @@ const thumb = (id: string) => thumbs[`../assets/video/${id}.jpg`].default;
         {extras.map((x) => (
           <figure class:list={['extra', x.id]}>
             <div class="extra-screen" style={`aspect-ratio:${x.ratio}`}>
-              <img src={withBase(`media/${x.src}-poster.jpg`)} alt="" loading="lazy" decoding="async" />
-              <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster={withBase(`media/${x.src}-poster.jpg`)} data-src={withBase(`media/${x.src}.mp4`)}></video>
+              <img src={withBase(`media/${x.src}-poster.webp`)} alt="" width={x.id === 'compost' ? 540 : 960} height={x.id === 'compost' ? 960 : 540} loading="lazy" decoding="async" />
+              <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster={withBase(`media/${x.src}-poster.webp`)} data-src={withBase(`media/${x.src}.mp4`)}></video>
             </div>
             <figcaption><T t={x.title} as="strong" /> <T t={x.desc} /></figcaption>
           </figure>

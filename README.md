@@ -15,8 +15,8 @@ Diseñador de medios interactivos que programa, fotografía y edita video. Estud
 
 - El contenido es visible por defecto. El JS solo agrega mejoras (reveal suave que nunca baja de 35 % de opacidad, videos, líneas).
 - No hay pinning, scrub de scroll, ni oscurecimiento al hacer scroll.
-- Respeta `prefers-reduced-motion` y tiene un botón "Movimiento" en el encabezado.
-- Videos, canvas y marquesina se pausan fuera de pantalla y cuando la pestaña está oculta.
+- Respeta `prefers-reduced-motion` automáticamente (sin videos ni canvas animado).
+- Videos y canvas se pausan fuera de pantalla y cuando la pestaña está oculta.
 
 ## Local
 

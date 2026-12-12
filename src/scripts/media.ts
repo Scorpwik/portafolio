@@ -1,4 +1,4 @@
-import { motionOn, onMotionChange } from './motion';
+import { motionOn } from './motion';
 
 const saveData = () => {
   const c = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
@@ -19,7 +19,7 @@ export function initMedia() {
   const pause = (v: HTMLVideoElement) => {
     v.pause();
   };
-  const sync = () => visible.forEach((v) => (motionOn() ? play(v) : pause(v)));
+  const sync = () => visible.forEach(play);
 
   const io = new IntersectionObserver(
     (entries) => {
@@ -41,14 +41,6 @@ export function initMedia() {
     io.observe(v);
   });
 
-  onMotionChange(() => {
-    if (!motionOn()) videos.forEach((v) => v.classList.remove('is-playing'));
-    sync();
-  });
   document.addEventListener('visibilitychange', () => (document.hidden ? videos.forEach(pause) : sync()));
 
-  const marquee = document.querySelector('.marquee');
-  if (marquee) {
-    new IntersectionObserver(([e]) => marquee.classList.toggle('paused', !e.isIntersecting)).observe(marquee);
-  }
 }

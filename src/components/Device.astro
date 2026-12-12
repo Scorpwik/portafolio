@@ -20,7 +20,7 @@ const host = url ? url.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
     </div>
   )}
   <div class="device-screen" style={`aspect-ratio:${ratio}`}>
-    <img src={withBase(`media/${media}-poster.jpg`)} alt={alt} loading={loading} decoding="async" />
+    <img src={withBase(`media/${media}-poster.webp`)} alt={alt} width="960" height="600" loading={loading} decoding="async" />
     <video
       muted
       loop
@@ -28,7 +28,7 @@ const host = url ? url.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
       preload="none"
       tabindex="-1"
       aria-hidden="true"
-      poster={withBase(`media/${media}-poster.jpg`)}
+      poster={withBase(`media/${media}-poster.webp`)}
       data-src={withBase(`media/${media}.mp4`)}
     ></video>
   </div>
