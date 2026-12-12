@@ -2,7 +2,7 @@
 
 Diseñador de medios interactivos que programa, fotografía y edita video. Estudia Diseño de Medios Interactivos en la USFQ (Quito, Ecuador).
 
-**URL (no cambia):** https://scorpwik.github.io/portafolio-web-v1/
+**URL:** https://scorpwik.github.io/portafolio/
 
 ## Stack
 
@@ -22,7 +22,7 @@ Diseñador de medios interactivos que programa, fotografía y edita video. Estud
 
 ```bash
 npm install
-npm run dev     # http://127.0.0.1:4321/portafolio-web-v1/
+npm run dev     # http://127.0.0.1:4321/portafolio/
 npm run build
 npm run preview
 ```
