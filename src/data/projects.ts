@@ -20,6 +20,8 @@ export type Project = {
   media: string;
   device: 'browser' | 'phone';
   note?: L;
+  /** Cuentas de prueba públicas para abrir la demo. */
+  tryDemo?: { url: string; accounts: { role: L; email: string; password: string }[]; note: L };
 };
 
 export const projects: Project[] = [
@@ -52,7 +54,15 @@ export const projects: Project[] = [
     repo: 'https://github.com/Scorpwik/lucare',
     media: 'lucare',
     device: 'browser',
-    note: { es: 'El video muestra la pantalla de acceso: el resto de la app requiere cuenta.', en: 'The loop shows the sign-in screen: the rest of the app needs an account.' },
+    note: { es: 'Grabado con la cuenta de prueba, con datos de ejemplo.', en: 'Recorded with the demo account, using sample data.' },
+    tryDemo: {
+      url: 'https://lucare.vercel.app/login',
+      accounts: [{ role: { es: 'Usuario', en: 'User' }, email: 'demo@lucare.example', password: 'LucareDemo2026!' }],
+      note: {
+        es: 'La cuenta trae datos de ejemplo de gimnasio, sueño, hábitos, medicamentos y ánimo. Solo ve sus propios datos y no permite cambiar la contraseña ni el correo.',
+        en: 'The account comes with sample gym, sleep, habits, medication and mood data. It only sees its own data and cannot change its password or email.',
+      },
+    },
   },
   {
     slug: 'planeta',
@@ -113,7 +123,18 @@ export const projects: Project[] = [
     team: { name: 'Raymond Portilla', note: { es: 'interfaz, diseño y QA', en: 'interface, design and QA' } },
     media: 'interact',
     device: 'browser',
-    note: { es: 'El video muestra la pantalla de acceso: el resto requiere cuenta de staff.', en: 'The loop shows the sign-in screen: the rest needs a staff account.' },
+    note: { es: 'Grabado con las cuentas de prueba: primero la vista de estudiante y luego el tablero del administrador, con datos de ejemplo.', en: 'Recorded with the demo accounts: first the student view, then the admin board, using sample data.' },
+    tryDemo: {
+      url: 'https://interact-2-hack.vercel.app/login',
+      accounts: [
+        { role: { es: 'Estudiante', en: 'Student' }, email: 'demo.estudiante@example.com', password: 'InteractDemo2026!' },
+        { role: { es: 'Administrador', en: 'Admin' }, email: 'demo.admin@example.com', password: 'InteractAdminDemo2026!' },
+      ],
+      note: {
+        es: 'Las dos cuentas solo ven datos de ejemplo, separados de los datos reales del hackathon. No permiten cambiar la contraseña ni el correo.',
+        en: 'Both accounts only see sample data, kept apart from the real hackathon data. They cannot change their password or email.',
+      },
+    },
   },
   {
     slug: 'ferreteria-lozada',

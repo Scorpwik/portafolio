@@ -41,6 +41,32 @@ const home = withBase();
         {p.note && <p class="note"><T t={p.note} /></p>}
       </div>
 
+      {p.tryDemo && (
+        <section class="project-demo" aria-labelledby="probar-demo">
+          <h2 class="h4" id="probar-demo"><T t={{ es: 'Probar la demo', en: 'Try the demo' }} /></h2>
+          <table class="demo-table">
+            <thead>
+              <tr>
+                <th scope="col"><T t={{ es: 'Rol', en: 'Role' }} /></th>
+                <th scope="col"><T t={{ es: 'Correo', en: 'Email' }} /></th>
+                <th scope="col"><T t={{ es: 'Contraseña', en: 'Password' }} /></th>
+              </tr>
+            </thead>
+            <tbody>
+              {p.tryDemo.accounts.map((a) => (
+                <tr>
+                  <td><T t={a.role} /></td>
+                  <td><code>{a.email}</code></td>
+                  <td><code>{a.password}</code></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="note"><T t={p.tryDemo.note} /></p>
+          <p class="cta-row"><a class="btn btn-solid" href={p.tryDemo.url} rel="noopener"><T t={{ es: 'Abrir la demo', en: 'Open the demo' }} /> ↗</a></p>
+        </section>
+      )}
+
       <div class="project-body">
         <section>
           <h2 class="h4"><T t={{ es: 'Problema', en: 'Problem' }} /></h2>
