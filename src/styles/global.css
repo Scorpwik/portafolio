@@ -1250,3 +1250,60 @@ html[data-motion='off'] .rv {
     border-color: var(--color-line);
   }
 }
+
+.project-demo {
+  max-width: 62rem;
+  margin: 0 auto 3rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--color-line);
+}
+.demo-table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+.demo-table th,
+.demo-table td {
+  padding: 0.7rem 0.8rem 0.7rem 0;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: top;
+}
+.demo-table th {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-mute);
+}
+.demo-table code {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  user-select: all;
+}
+@media (max-width: 600px) {
+  .demo-table,
+  .demo-table tbody,
+  .demo-table tr,
+  .demo-table td {
+    display: block;
+  }
+  .demo-table thead {
+    display: none;
+  }
+  .demo-table tr {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .demo-table td {
+    padding: 0.15rem 0;
+    border-bottom: 0;
+  }
+  .demo-table td:first-child {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-mute);
+  }
+}
+.project-demo .cta-row {
+  margin-top: 1.2rem;
+}
