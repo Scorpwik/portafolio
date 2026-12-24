@@ -101,7 +101,8 @@ export const projects: Project[] = [
     },
     tools: ['Next.js', 'TypeScript', 'Tailwind', 'Supabase', 'Recharts', 'ExcelJS', 'Playwright'],
     live: 'https://selecciones-usfq.vercel.app',
-    media: '',
+    media: 'selecciones',
+    hasWebm: true,
     device: 'browser',
     privateAccess: {
       label: { es: 'Aplicación privada · Selecciones USFQ', en: 'Private application · USFQ Varsity Teams' },
