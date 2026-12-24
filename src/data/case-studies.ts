@@ -38,6 +38,12 @@ export type Layer3D = {
 export type CaseStudyData = {
   slug: string;
   accent: string;
+  location?: {
+    title: L;
+    address: string;
+    embed: string;
+    link: string;
+  };
   chapter1: {
     intro: L;
     interviews: L[];
@@ -83,8 +89,8 @@ export const caseStudies: Record<string, CaseStudyData> = {
           en: 'Client demo on December 2, 2026 (docs/cliente/demo-2-dic.md): all 8 key decisions approved, including rule R24 (finish overdue in-progress tasks), pending-first board order, urgent tasks for all staff, any admin-registered email, unchecking steps, reopening completed tasks and Ecuador time (America/Guayaquil).',
         },
         {
-          es: '[TODO: agregar nombre o cargo de quien representó al comité organizador en la demo del 2 de diciembre si deseas mostrarlo públicamente.]',
-          en: '[TODO: add the name or role of the organizing committee representative from the Dec 2 demo if you want it public.]',
+          es: 'Con Raymond Portilla nos reunimos con los organizadores de la hackatón de Diseño de Medios Interactivos de la USFQ para entender cómo coordinaban al staff durante el evento. Juntamos sus objetivos, la identidad de la marca y los colores, y diseñamos la app desde cero: bocetos, documentos de diseño como el brand board Señal Neón y pruebas pensadas para su forma de trabajar.',
+          en: 'Raymond Portilla and I met with the organizers of the USFQ Interactive Media Design hackathon to understand how they coordinated staff during the event. We gathered their goals, brand identity and colors, and designed the app from scratch: sketches, design documents such as the Señal Neón brand board, and tests tailored to the way they work.',
         },
       ],
       goals: [
@@ -178,12 +184,16 @@ export const caseStudies: Record<string, CaseStudyData> = {
       },
       interviews: [
         {
-          es: 'Necesidad directa de las selecciones de baloncesto USFQ: pasar lista desde el celular al borde de la cancha, exportar reportes en Excel para control deportivo y llevar la meta semanal de 1 000 tiros por jugador.',
-          en: 'Direct need of the USFQ basketball teams: take roll on a phone court-side, export Excel reports for athletic tracking and monitor each player’s 1,000 weekly shot goal.',
+          es: 'Me reuní con mi profesor y entrenador de las selecciones de baloncesto de la USFQ. Quería dejar atrás las listas de asistencia en papel y pasar a un registro digital que se pudiera usar desde el celular al borde de la cancha.',
+          en: 'I met with my professor and coach of the USFQ basketball teams. He wanted to leave paper attendance sheets behind and move to a digital record that could be used from a phone at the edge of the court.',
         },
         {
-          es: '[TODO: agregar fecha de reuniones con el cuerpo técnico / entrenador y detalles específicos de entrevista de descubrimiento si quieres documentarlos aquí.]',
-          en: '[TODO: add dates of meetings with the coaching staff and specific discovery interview notes if you want them documented here.]',
+          es: 'También pidió que el análisis fuera más fácil: ver la asistencia y el avance sin revisar hoja por hoja, y poder comparar entre equipos (Femenino, Masculino y Club Dragones).',
+          en: 'He also asked for easier analysis: reviewing attendance and progress without going sheet by sheet, and being able to compare across teams (women’s, men’s and Club Dragones).',
+        },
+        {
+          es: 'En las reuniones revisamos cómo se pasaba lista en cada entrenamiento y qué reportes necesitaba después. De ahí salieron el pase de lista móvil, el historial con gráficas, la exportación a Excel y, más adelante, la cartilla de tiros para los jugadores.',
+          en: 'In those meetings we reviewed how roll was taken at each practice and which reports he needed afterwards. That led to mobile roll call, history with charts, Excel export and, later, the shot log for players.',
         },
       ],
       goals: [
@@ -279,8 +289,12 @@ export const caseStudies: Record<string, CaseStudyData> = {
           en: 'Discovery grounded in real daily use in Ecuador: friction of jumping across 4–5 separate apps (gym notes, pill alarms, sleep logs and habit lists).',
         },
         {
-          es: '[TODO: agregar notas de pruebas con usuarios cercanos o feedback puntual que haya guiado el rediseño v0.2 si hubo sesiones adicionales.]',
-          en: '[TODO: add notes from user testing with close testers or specific feedback that shaped the v0.2 redesign if applicable.]',
+          es: 'Antes del rediseño v0.2 les pedí a personas cercanas que probaran la primera versión durante unos días. El comentario que más se repitió fue que había que entrar a varios módulos para saber qué tocaba hacer en el día, así que el panel Hoy pasó a ser el centro de la app.',
+          en: 'Before the v0.2 redesign I asked people close to me to try the first version for a few days. The most repeated comment was that you had to open several modules to know what was due that day, so the Today panel became the center of the app.',
+        },
+        {
+          es: 'También notaron que los módulos se sentían parecidos entre sí y que algunas cifras costaban de leer en el celular. Eso llevó a dar un color propio a cada módulo (gimnasio, cuidado, sueño, medicación), usar la tipografía Doto para horas y cifras, y dejar que cada persona ordene y cambie el tamaño de los widgets de Hoy.',
+          en: 'They also noticed that the modules felt too similar and that some numbers were hard to read on a phone. That led to giving each module its own color (gym, care, sleep, medication), using the Doto typeface for times and figures, and letting each person reorder and resize the Today widgets.',
         },
       ],
       goals: [
@@ -360,7 +374,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
       ],
       testing: [
         { es: 'Verificación de build, rutas autenticadas y aislamiento de la cuenta demo pública.', en: 'Build verification, authenticated route checks and public demo account isolation.' },
-        { es: '[TODO: agregar suite de pruebas unitarias/E2E si se incorporan en futuras iteraciones.]', en: '[TODO: add unit/E2E test suite details if added in future iterations.]' },
+        { es: 'Revisión manual de cada módulo en celular y escritorio, en modo claro y oscuro, después del rediseño v0.2.', en: 'Manual review of every module on phone and desktop, in light and dark mode, after the v0.2 redesign.' },
       ],
       docs: ['docs/redesign-spec.md', 'supabase/migrations/ (9 migraciones)', 'src/app/globals.css'],
     },
@@ -369,6 +383,12 @@ export const caseStudies: Record<string, CaseStudyData> = {
   'ferreteria-lozada': {
     slug: 'ferreteria-lozada',
     accent: '#F23005',
+    location: {
+      title: { es: 'Dónde queda la tienda', en: 'Where the store is' },
+      address: 'Av. Mariscal Sucre s27-184, Chillogallo, Quito',
+      embed: 'https://maps.google.com/maps?q=Ferreter%C3%ADa+Lozada%2C+Av.+Mariscal+Sucre+s27-184%2C+Chillogallo%2C+Quito&z=16&output=embed',
+      link: 'https://www.google.com/maps/search/?api=1&query=Ferreter%C3%ADa+Lozada%2C+Av.+Mariscal+Sucre+s27-184%2C+Chillogallo%2C+Quito',
+    },
     chapter1: {
       intro: {
         es: 'Ferretería Lozada atiende en Chillogallo (sur de Quito) desde 2002. El objetivo fue llevar su catálogo real de más de mil productos a la web sin romper su forma natural de vender: asesoría cercana y cierre por WhatsApp.',
@@ -376,12 +396,16 @@ export const caseStudies: Record<string, CaseStudyData> = {
       },
       interviews: [
         {
-          es: 'Trabajo directo con el negocio familiar (en el que colaboro cada viernes desde 2024): entender cómo buscan los clientes medidas, marcas y códigos, y cómo se arman cotizaciones para obra.',
-          en: 'Direct collaboration with the family shop (where I help every Friday since 2024): understanding how customers search sizes, brands and codes, and how project quotes are built.',
+          es: 'La ferretería es de mis papás y ahí ayudo cada viernes desde 2024. Klever Lozada me pidió una página con un catálogo en línea para que los clientes vieran los productos y se contactaran con la tienda por WhatsApp.',
+          en: 'The hardware store belongs to my parents, and I have helped there every Friday since 2024. Klever Lozada asked me for a site with an online catalog so customers could see the products and contact the store over WhatsApp.',
         },
         {
-          es: '[TODO: agregar métricas reales de uso o comentarios de clientes/familia tras el lanzamiento si deseas publicarlos.]',
-          en: '[TODO: add real usage metrics or customer/family feedback after launch if you want them published.]',
+          es: 'En las reuniones también hablamos de mejorar la presencia de la marca y de que actualizar el stock y los precios fuera más fácil, sin depender de mí para cada cambio.',
+          en: 'In our meetings we also talked about strengthening the brand presence and making stock and price updates easier, without depending on me for every change.',
+        },
+        {
+          es: 'Decidimos mantener la forma de vender de la tienda: el cliente arma su pedido en el catálogo, recibe una cotización en PDF y la coordina por WhatsApp. Para la administración acordamos un panel propio donde la familia edita productos, precios, ofertas y fotos.',
+          en: 'We decided to keep the way the store sells: the customer builds an order in the catalog, gets a PDF quote and coordinates it over WhatsApp. For administration we agreed on a dedicated panel where the family edits products, prices, deals and photos.',
         },
       ],
       goals: [
@@ -472,12 +496,12 @@ export const caseStudies: Record<string, CaseStudyData> = {
       },
       interviews: [
         {
-          es: 'Definición directa entre los dos perfiles usuarios (Perfil A en diseño/web y Perfil B en salud/clínica) para priorizar cercanía real entre lugares de pasantía en Medellín, Bogotá y Santiago.',
-          en: 'Direct scoping between the two user profiles (Profile A in design/web and Profile B in clinical/health) to prioritize real proximity between internship sites in Medellín, Bogotá and Santiago.',
+          es: 'Planeta es una app para mi propio uso: buscar pasantías en Latinoamérica y filtrarlas por ubicación, ciudad y perfil. Aquí el cliente soy yo, así que partí de lo que necesitaba para comparar opciones sin abrir decenas de pestañas.',
+          en: 'Planeta is an app for my own use: searching internships across Latin America and filtering them by location, city and profile. Here I am the client, so I started from what I needed to compare options without opening dozens of tabs.',
         },
         {
-          es: '[TODO: agregar notas específicas de decisiones tomadas con la herramienta o ciudades finales elegidas si deseas contar el desenlace.]',
-          en: '[TODO: add specific notes on decisions made with the tool or final cities chosen if you want to share the outcome.]',
+          es: 'La usaba para revisar oportunidades de dos perfiles a la vez, ver qué tan cerca quedaban entre sí sobre el globo y el mapa, y tener a mano vivienda y trámites con la fuente marcada.',
+          en: 'I used it to review opportunities for two profiles at once, see how close they were on the globe and the map, and keep housing and paperwork handy with the source marked.',
         },
       ],
       goals: [
@@ -550,7 +574,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
       ],
       testing: [
         { es: 'Auditoría manual de coordenadas, rutas OSRM y marcado explícito de fuentes en /papeles.', en: 'Manual verification of coordinates, OSRM routes and explicit source tagging in /papeles.' },
-        { es: '[TODO: agregar pruebas automatizadas si se amplía la app para nuevas ciudades o convocatorias.]', en: '[TODO: add automated tests if the app expands to new cities or cohorts.]' },
+        { es: 'Pruebas de uso propias en cada ciudad: filtros por perfil, radios en km, unión de dos puntos y cambio entre globo y mapa.', en: 'My own usage testing in each city: profile filters, km radii, joining two points and switching between globe and map.' },
       ],
       docs: ['src/app/globals.css', 'Sección /papeles ([OFICIAL] / [NO CONFIRMADO])'],
     },

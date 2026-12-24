@@ -32,7 +32,7 @@ const { study } = Astro.props;
           <h3 class="h4"><T t={{ es: 'Entrevistas y hallazgos', en: 'Discovery & interviews' }} /></h3>
           <ul class="list">
             {study.chapter1.interviews.map((item) => (
-              <li class:list={[{ 'cs-todo': item.es.startsWith('[TODO:') }]}><T t={item} /></li>
+              <li><T t={item} /></li>
             ))}
           </ul>
         </div>
@@ -216,10 +216,30 @@ const { study } = Astro.props;
           <h3 class="h4"><T t={{ es: 'Pruebas y QA', en: 'Testing & QA' }} /></h3>
           <ul class="list">
             {study.chapter3.testing.map((t) => (
-              <li class:list={[{ 'cs-todo': t.es.startsWith('[TODO:') }]}><T t={t} /></li>
+              <li><T t={t} /></li>
             ))}
           </ul>
         </div>
+      {study.location && (
+        <div class="cs-location" id="cs-ubicacion">
+          <div class="cs-location-head">
+            <div>
+              <h3 class="h4"><T t={study.location.title} /></h3>
+              <p class="cs-note">{study.location.address}</p>
+            </div>
+            <a class="btn" href={study.location.link} rel="noopener" target="_blank"><T t={{ es: 'Abrir en Google Maps', en: 'Open in Google Maps' }} /> ↗</a>
+          </div>
+          <iframe
+            class="cs-map"
+            src={study.location.embed}
+            title={study.location.address}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      )}
+
         <div class="cs-box">
           <h3 class="h4"><T t={{ es: 'Documentación y especificaciones', en: 'Docs & design specs' }} /></h3>
           <ul class="cs-docs-list">
