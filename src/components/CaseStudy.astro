@@ -1,0 +1,252 @@
+---
+import type { CaseStudyData } from '../data/case-studies';
+import T from './T.astro';
+
+interface Props {
+  study: CaseStudyData;
+}
+const { study } = Astro.props;
+---
+
+<div class="cs" style={`--cs-accent:${study.accent}`} data-case-study>
+  <aside class="cs-rail" aria-label="Capítulos del caso de estudio">
+    <p class="cs-rail-label"><T t={{ es: 'Caso de estudio', en: 'Case study' }} /></p>
+    <ol class="cs-rail-list">
+      <li><a href="#cs-01" data-cs-nav="cs-01" class="is-active"><span>01</span> <T t={{ es: 'Investigación y marca', en: 'Research & brand' }} /></a></li>
+      <li><a href="#cs-02" data-cs-nav="cs-02"><span>02</span> <T t={{ es: 'Producto y flujos', en: 'Product & flows' }} /></a></li>
+      <li><a href="#cs-03" data-cs-nav="cs-03"><span>03</span> <T t={{ es: 'Arquitectura y pruebas', en: 'Architecture & QA' }} /></a></li>
+    </ol>
+  </aside>
+
+  <div class="cs-story">
+    <!-- CHAPTER 01 -->
+    <section class="cs-chapter" id="cs-01" data-cs-chapter>
+      <header class="cs-head">
+        <p class="cs-num">01 / 03</p>
+        <h2 class="cs-title"><T t={{ es: 'Investigación, objetivos y marca', en: 'Research, goals & brand' }} /></h2>
+        <p class="cs-lead"><T t={study.chapter1.intro} /></p>
+      </header>
+
+      <div class="cs-cols">
+        <div class="cs-box">
+          <h3 class="h4"><T t={{ es: 'Entrevistas y hallazgos', en: 'Discovery & interviews' }} /></h3>
+          <ul class="list">
+            {study.chapter1.interviews.map((item) => (
+              <li><T t={item} /></li>
+            ))}
+          </ul>
+        </div>
+        <div class="cs-box">
+          <h3 class="h4"><T t={{ es: 'Objetivos clave', en: 'Key goals' }} /></h3>
+          <ul class="list">
+            {study.chapter1.goals.map((g) => <li><T t={g} /></li>)}
+          </ul>
+        </div>
+      </div>
+
+      <div class="cs-brand">
+        <div class="cs-brand-head">
+          <div>
+            <h3 class="h4"><T t={{ es: 'Sistema visual y paleta real', en: 'Visual system & real palette' }} /></h3>
+            <p class="cs-note"><T t={study.chapter1.brandNote} /></p>
+          </div>
+          <p class="cs-hint"><T t={{ es: 'Haz clic en un color para copiar el hex', en: 'Click any swatch to copy hex' }} /></p>
+        </div>
+
+        <div class="cs-palette" role="list">
+          {study.chapter1.palette.map((s) => (
+            <button
+              type="button"
+              class:list={['cs-swatch', s.ink === 'dark' ? 'ink-dark' : 'ink-light']}
+              style={`--sw:${s.hex}`}
+              data-copy-hex={s.hex}
+              role="listitem"
+            >
+              <span class="cs-swatch-top">
+                <span class="cs-swatch-name">{s.name}</span>
+                <span class="cs-swatch-hex">{s.hex}</span>
+              </span>
+              <span class="cs-swatch-token">{s.token}</span>
+              <span class="cs-swatch-role"><T t={s.role} /></span>
+              <span class="cs-swatch-copied" aria-live="polite"><T t={{ es: 'Copiado', en: 'Copied' }} /></span>
+            </button>
+          ))}
+        </div>
+
+        <div class="cs-fonts">
+          {study.chapter1.fonts.map((f) => (
+            <div class="cs-font-pill">
+              <span class="cs-font-role"><T t={f.role} /></span>
+              <strong>{f.name}</strong>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02 -->
+    <section class="cs-chapter" id="cs-02" data-cs-chapter>
+      <header class="cs-head">
+        <p class="cs-num">02 / 03</p>
+        <h2 class="cs-title"><T t={{ es: 'Qué necesitaba el cliente y cómo fluye', en: 'What the client needed & how it flows' }} /></h2>
+        <p class="cs-lead"><T t={study.chapter2.intro} /></p>
+      </header>
+
+      <div class="cs-routes">
+        {study.chapter2.sections.map((sec) => (
+          <article class="cs-route-card">
+            <code class="cs-route-path">{sec.route}</code>
+            <h3><T t={sec.title} /></h3>
+            <p><T t={sec.note} /></p>
+          </article>
+        ))}
+      </div>
+
+      <div class="cs-flow" data-cs-flow>
+        <div class="cs-flow-head">
+          <h3 class="h4"><T t={study.chapter2.flowTitle} /></h3>
+          <span class="cs-hint"><T t={{ es: 'Selecciona cada paso del flujo', en: 'Select each step in the flow' }} /></span>
+        </div>
+        <div class="cs-flow-steps" role="tablist">
+          {study.chapter2.flow.map((step, i) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={['cs-flow-node', { 'is-active': i === 0 }]}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-flow-btn={i}
+            >
+              <span class="cs-flow-idx">0{step.id}</span>
+              <span class="cs-flow-name"><T t={step.title} /></span>
+              {step.route && <code class="cs-flow-route">{step.route}</code>}
+            </button>
+          ))}
+        </div>
+        <div class="cs-flow-panels">
+          {study.chapter2.flow.map((step, i) => (
+            <div class:list={['cs-flow-detail', { 'is-active': i === 0 }]} data-flow-panel={i} hidden={i !== 0}>
+              <p class="cs-flow-detail-title">
+                <span>0{step.id}</span> · <T t={step.title} /> {step.route && <code>{step.route}</code>}
+              </p>
+              <p class="cs-flow-detail-copy"><T t={step.detail} /></p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="cs-cols cs-cols-3d">
+        <div class="cs-box">
+          <h3 class="h4"><T t={{ es: 'Decisiones de fluidez y producto', en: 'Product & fluidity decisions' }} /></h3>
+          <ul class="list">
+            {study.chapter2.features.map((f) => <li><T t={f} /></li>)}
+          </ul>
+        </div>
+
+        <div class="cs-stage-wrap">
+          <div class="cs-stage" data-cs-3d tabindex="0" aria-label="Vista en capas de la aplicación">
+            {study.chapter2.layers3d.map((layer, idx) => (
+              <div class="cs-plane" style={`--plane-i:${idx}`}>
+                <span class="cs-plane-tag">{layer.tag}</span>
+                <strong><T t={layer.title} /></strong>
+                <ul>
+                  {layer.items.map((it) => <li>{it}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p class="cs-hint cs-stage-cap"><T t={{ es: 'Capas interactivas (mueve el cursor para inclinar)', en: 'Interactive layers (move pointer to tilt)' }} /></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03 -->
+    <section class="cs-chapter" id="cs-03" data-cs-chapter>
+      <header class="cs-head">
+        <p class="cs-num">03 / 03</p>
+        <h2 class="cs-title"><T t={{ es: 'Stack, hosting, datos y pruebas', en: 'Stack, hosting, data & testing' }} /></h2>
+        <p class="cs-lead"><T t={study.chapter3.intro} /></p>
+        <p class="cs-hosting"><T t={study.chapter3.hostingSummary} /></p>
+      </header>
+
+      <div class="cs-arch" data-cs-arch>
+        <div class="cs-arch-nodes" role="tablist">
+          {study.chapter3.architecture.map((node, i) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={['cs-arch-node', { 'is-active': i === 0 }]}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-arch-btn={i}
+            >
+              <span class="cs-arch-layer"><T t={node.layer} /></span>
+              <strong>{node.title}</strong>
+              <ul class="cs-arch-chips">
+                {node.tech.map((t) => <li>{t}</li>)}
+              </ul>
+            </button>
+          ))}
+        </div>
+        <div class="cs-arch-panels">
+          {study.chapter3.architecture.map((node, i) => (
+            <div class:list={['cs-arch-detail', { 'is-active': i === 0 }]} data-arch-panel={i} hidden={i !== 0}>
+              <p class="cs-arch-detail-kicker"><T t={node.layer} /> · {node.title}</p>
+              <p><T t={node.detail} /></p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="cs-data-block">
+        <h3 class="h4"><T t={{ es: 'Modelo de datos (alto nivel)', en: 'Data model (high level)' }} /></h3>
+        <div class="cs-data-grid">
+          {study.chapter3.dataModel.map((ent) => (
+            <article class="cs-entity">
+              <header class="cs-entity-head">
+                <strong>{ent.name}</strong>
+              </header>
+              <code class="cs-entity-fields">{ent.fields}</code>
+              <p><T t={ent.note} /></p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="cs-cols">
+        <div class="cs-box">
+          <h3 class="h4"><T t={{ es: 'Pruebas y QA', en: 'Testing & QA' }} /></h3>
+          <ul class="list">
+            {study.chapter3.testing.map((t) => (
+              <li><T t={t} /></li>
+            ))}
+          </ul>
+        </div>
+      {study.location && (
+        <div class="cs-location" id="cs-ubicacion">
+          <div class="cs-location-head">
+            <div>
+              <h3 class="h4"><T t={study.location.title} /></h3>
+              <p class="cs-note">{study.location.address}</p>
+            </div>
+            <a class="btn" href={study.location.link} rel="noopener" target="_blank"><T t={{ es: 'Abrir en Google Maps', en: 'Open in Google Maps' }} /> ↗</a>
+          </div>
+          <iframe
+            class="cs-map"
+            src={study.location.embed}
+            title={study.location.address}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      )}
+
+        <div class="cs-box">
+          <h3 class="h4"><T t={{ es: 'Documentación y especificaciones', en: 'Docs & design specs' }} /></h3>
+          <ul class="cs-docs-list">
+            {study.chapter3.docs.map((d) => <li><code>{d}</code></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import { projects, sectionEntries, catLabels, type Cat } from '../data/projects';
+import { caseStudies } from '../data/case-studies';
 import { classClips } from '../data/media';
 import { withBase } from '../lib/paths';
 import T from './T.astro';
@@ -51,35 +52,47 @@ let n = 0;
     <div class="work" id="work-list">
       <svg class="links" aria-hidden="true"><g id="links-layer"></g></svg>
 
-      {featured.map((p) => (
-        <article class="card card-feature" data-cat={p.cat}>
-          <span class="node" data-card-node aria-hidden="true"></span>
-          <a class="card-media" href={withBase(`proyectos/${p.slug}/`)} tabindex="-1" aria-hidden="true">
-            <Device media={p.media} alt={`${p.title}`} url={p.live} kind={p.device} />
-          </a>
-          <div class="card-body">
-            <p class="card-meta"><span class="num">{pad(++n)}</span> · {p.year} · <T t={catLabels[p.cat]} /></p>
-            <h3 class="card-title"><a href={withBase(`proyectos/${p.slug}/`)}>{p.title}</a></h3>
-            <p class="card-role"><T t={p.role} /></p>
-            <p class="card-sum"><T t={p.summary} /></p>
-            {p.team && (
-              <p class="card-team"><T t={{ es: 'Con', en: 'With' }} /> {p.team.name}</p>
-            )}
-            <ul class="tags">{p.tools.map((t) => <li>{t}</li>)}</ul>
-            <p class="card-links">
-              <a href={withBase(`proyectos/${p.slug}/`)}><T t={{ es: 'Ver proyecto', en: 'View project' }} /> →</a>
-              {p.live && <a href={p.live} rel="noopener"><T t={{ es: 'Abrir sitio', en: 'Open site' }} /> ↗</a>}
-            </p>
-          </div>
-        </article>
-      ))}
+      {featured.map((p) => {
+        const hasStudy = Boolean(caseStudies[p.slug]);
+        return (
+          <article class="card card-feature" data-cat={p.cat}>
+            <span class="node" data-card-node aria-hidden="true"></span>
+            <a class="card-media" href={withBase(`proyectos/${p.slug}/`)} tabindex="-1" aria-hidden="true">
+              <Device
+                media={p.media}
+                hasWebm={p.hasWebm}
+                alt={p.title}
+                url={p.live}
+                kind={p.device}
+                privateLabel={p.privateAccess?.label}
+              />
+            </a>
+            <div class="card-body">
+              <p class="card-meta"><span class="num">{pad(++n)}</span> · {p.year} · <T t={catLabels[p.cat]} /></p>
+              <h3 class="card-title"><a href={withBase(`proyectos/${p.slug}/`)}>{p.title}</a></h3>
+              <p class="card-role"><T t={p.role} /></p>
+              <p class="card-sum"><T t={p.summary} /></p>
+              {p.team && (
+                <p class="card-team"><T t={{ es: 'Con', en: 'With' }} /> {p.team.name}</p>
+              )}
+              <ul class="tags">{p.tools.map((t) => <li>{t}</li>)}</ul>
+              <p class="card-links">
+                <a href={withBase(`proyectos/${p.slug}/`)}>
+                  <T t={hasStudy ? { es: 'Ver caso de estudio', en: 'Read case study' } : { es: 'Ver proyecto', en: 'View project' }} /> →
+                </a>
+                {p.live && <a href={p.live} rel="noopener"><T t={{ es: 'Abrir sitio', en: 'Open site' }} /> ↗</a>}
+              </p>
+            </div>
+          </article>
+        );
+      })}
 
       <div class="grid">
         {rest.map((p) => (
           <article class="card" data-cat={p.cat}>
             <span class="node" data-card-node aria-hidden="true"></span>
             <a class="card-media" href={withBase(`proyectos/${p.slug}/`)} tabindex="-1" aria-hidden="true">
-              <Device media={p.media} alt={p.title} url={p.live} kind={p.device} />
+              <Device media={p.media} hasWebm={p.hasWebm} alt={p.title} url={p.live} kind={p.device} />
             </a>
             <div class="card-body">
               <p class="card-meta"><span class="num">{pad(++n)}</span> · {p.year} · <T t={catLabels[p.cat]} /></p>

@@ -6,20 +6,27 @@ const idle = (fn: () => void) =>
 export function boot() {
   initI18n();
   idle(async () => {
-    const [{ initMedia }, { initFilters }, { initYouTube }, { initReveal }] = await Promise.all([
+    const [{ initMedia }, { initFilters }, { initYouTube }, { initReveal }, { initParallax }] = await Promise.all([
       import('./media'),
       import('./filters'),
       import('./youtube'),
       import('./reveal'),
+      import('./parallax'),
     ]);
     initMedia();
     initFilters();
     initYouTube();
     initReveal();
+    initParallax();
   });
   idle(async () => {
-    const [{ initNetwork }, { initLightbox }] = await Promise.all([import('./network'), import('./lightbox')]);
+    const [{ initNetwork }, { initLightbox }, { initCaseStudy }] = await Promise.all([
+      import('./network'),
+      import('./lightbox'),
+      import('./case-study'),
+    ]);
     initNetwork();
     initLightbox();
+    initCaseStudy();
   });
 }

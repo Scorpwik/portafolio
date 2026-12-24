@@ -1,14 +1,26 @@
 ---
 import { withBase } from '../lib/paths';
+import T from './T.astro';
 interface Props {
-  media: string;
+  media?: string;
+  hasWebm?: boolean;
   alt: string;
   url?: string;
   kind?: 'browser' | 'phone';
   ratio?: string;
   loading?: 'lazy' | 'eager';
+  privateLabel?: { es: string; en: string };
 }
-const { media, alt, url, kind = 'browser', ratio = '960 / 600', loading = 'lazy' } = Astro.props;
+const {
+  media = '',
+  hasWebm = false,
+  alt,
+  url,
+  kind = 'browser',
+  ratio = '960 / 600',
+  loading = 'lazy',
+  privateLabel,
+} = Astro.props;
 const host = url ? url.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
 ---
 
@@ -20,16 +32,48 @@ const host = url ? url.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
     </div>
   )}
   <div class="device-screen" style={`aspect-ratio:${ratio}`}>
-    <img src={withBase(`media/${media}-poster.webp`)} alt={alt} width="960" height="600" loading={loading} decoding="async" />
-    <video
-      muted
-      loop
-      playsinline
-      preload="none"
-      tabindex="-1"
-      aria-hidden="true"
-      poster={withBase(`media/${media}-poster.webp`)}
-      data-src={withBase(`media/${media}.mp4`)}
-    ></video>
+    {media ? (
+      <>
+        <img
+          src={withBase(`media/${media}-poster.webp`)}
+          alt={alt}
+          width="960"
+          height="600"
+          loading={loading}
+          decoding="async"
+        />
+        <video
+          muted
+          loop
+          playsinline
+          preload="none"
+          width="960"
+          height="600"
+          tabindex="-1"
+          aria-hidden="true"
+          poster={withBase(`media/${media}-poster.webp`)}
+          data-src={withBase(`media/${media}.mp4`)}
+          data-webm={hasWebm ? withBase(`media/${media}.webm`) : undefined}
+        ></video>
+      </>
+    ) : (
+      <div class="device-private" role="img" aria-label={alt}>
+        <div class="device-private-grid" aria-hidden="true"></div>
+        <div class="device-private-inner">
+          <span class="device-private-badge">
+            <T t={{ es: 'Acceso institucional', en: 'Institutional access' }} />
+          </span>
+          <strong class="device-private-title">{alt}</strong>
+          {privateLabel && (
+            <span class="device-private-sub"><T t={privateLabel} /></span>
+          )}
+          <ul class="device-private-pills" aria-hidden="true">
+            <li>Pasar lista</li>
+            <li>Análisis &amp; Excel</li>
+            <li>Cartilla de tiros</li>
+          </ul>
+        </div>
+      </div>
+    )}
   </div>
 </div>
