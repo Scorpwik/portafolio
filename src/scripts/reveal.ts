@@ -1,6 +1,6 @@
 export function initReveal() {
   if (document.documentElement.dataset.motion === 'off') return;
-  const sel = '.section-head, .card, .series, .lab-item, .facts, .prose, .contact > .wrap > *, .project-body section';
+  const sel = '.section-head, .card, .series, .lab-item, .facts, .prose, .contact > .wrap > *, .project-body section, .cs-chapter, .cs-route-card, .cs-entity';
   const els = Array.from(document.querySelectorAll<HTMLElement>(sel)).filter((el) => el.getBoundingClientRect().top > innerHeight);
   els.forEach((el) => el.classList.add('rv'));
 

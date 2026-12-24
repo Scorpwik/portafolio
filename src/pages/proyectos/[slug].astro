@@ -1,8 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Device from '../../components/Device.astro';
+import CaseStudy from '../../components/CaseStudy.astro';
 import T from '../../components/T.astro';
 import { projects, catLabels } from '../../data/projects';
+import { caseStudies } from '../../data/case-studies';
 import { withBase } from '../../lib/paths';
 
 export function getStaticPaths() {
@@ -13,6 +15,7 @@ export function getStaticPaths() {
 }
 
 const { p, next } = Astro.props;
+const study = caseStudies[p.slug];
 const home = withBase();
 ---
 
@@ -21,7 +24,7 @@ const home = withBase();
   titleEn={`${p.title} · Joshua Lozada`}
   description={p.summary.es}
   descriptionEn={p.summary.en}
-  image={withBase(`media/${p.media}-poster.jpg`)}
+  image={p.media ? withBase(`media/${p.media}-poster.webp`) : undefined}
 >
   <article class="project">
     <div class="wrap">
@@ -37,7 +40,15 @@ const home = withBase();
       </header>
 
       <div class="project-device">
-        <Device media={p.media} alt={p.title} url={p.live} kind={p.device} loading="eager" />
+        <Device
+          media={p.media}
+          hasWebm={p.hasWebm}
+          alt={p.title}
+          url={p.live}
+          kind={p.device}
+          loading="eager"
+          privateLabel={p.privateAccess?.label}
+        />
         {p.note && <p class="note"><T t={p.note} /></p>}
       </div>
 
@@ -64,6 +75,13 @@ const home = withBase();
           </table>
           <p class="note"><T t={p.tryDemo.note} /></p>
           <p class="cta-row"><a class="btn btn-solid" href={p.tryDemo.url} rel="noopener"><T t={{ es: 'Abrir la demo', en: 'Open the demo' }} /> ↗</a></p>
+        </section>
+      )}
+
+      {p.privateAccess && (
+        <section class="project-demo project-private" aria-labelledby="acceso-privado">
+          <h2 class="h4" id="acceso-privado"><T t={p.privateAccess.label} /></h2>
+          <p class="note"><T t={p.privateAccess.note} /></p>
         </section>
       )}
 
@@ -98,11 +116,11 @@ const home = withBase();
         </section>
       </div>
 
+      {study && <CaseStudy study={study} />}
+
       <nav class="project-next" aria-label="Siguiente proyecto">
-        <a href={withBase(`proyectos/${next.slug}/`)}>
-          <span class="eyebrow"><T t={{ es: 'Siguiente proyecto', en: 'Next project' }} /></span>
-          <span class="next-title">{next.title} →</span>
-        </a>
+        <span><T t={{ es: 'Siguiente proyecto', en: 'Next project' }} /></span>
+        <a href={withBase(`proyectos/${next.slug}/`)}>{next.title} →</a>
       </nav>
     </div>
   </article>
